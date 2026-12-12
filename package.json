@@ -1,0 +1,16 @@
+{
+  "name": "pawhealth-pixel-ui",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test tests/pawhealth.test.mjs && node tests/conflict-recovery.test.js && node tests/verify-real-photos.js",
+    "pack:zip": "node scripts/pack-zip.js"
+  },
+  "devDependencies": {
+    "vite": "^7.1.3"
+  }
+}

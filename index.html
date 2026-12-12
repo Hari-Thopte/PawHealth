@@ -1,0 +1,1679 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https: http:; object-src 'none'; base-uri 'self';"
+    />
+    <meta name="theme-color" content="#fff8f5" />
+    <meta
+      name="description"
+      content="PawHealth uses AI-powered behavioral monitoring to help spot subtle changes in your pet early."
+    />
+    <title>PawHealth — Early illness & pain detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+
+    <!-- Prominent Veterinary Medical Disclaimer Banner -->
+    <aside class="disclaimer-banner" role="complementary" aria-label="Veterinary Medical Disclaimer">
+      <div class="disclaimer-content">
+        <span class="disclaimer-badge">⚠️ NOT VETERINARY ADVICE</span>
+        <p>PawHealth is an observational wellness tool for owners. It does <strong>not</strong> provide veterinary medical advice, diagnosis, or treatment. Always consult a licensed veterinarian for health concerns.</p>
+      </div>
+      <button class="disclaimer-dismiss" type="button" aria-label="Dismiss disclaimer banner">Got it ✓</button>
+    </aside>
+
+    <header class="site-header shell">
+      <a class="brand" href="#top" aria-label="PawHealth home">
+        <span class="brand-mark" aria-hidden="true">
+          <span>♥</span>
+        </span>
+        <span class="brand-name">Paw<span>Health</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#baseline">Baseline</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="retro-btn emergency-header-btn" type="button" data-open-emergency title="Emergency veterinary triage and 24/7 clinic locator">🚨 ER Vet</button>
+        <button class="retro-btn" type="button" data-open-symptom-checker title="AI-Assisted Symptom Guide & Triage">🩺 Triage Guide</button>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <span class="sun" aria-hidden="true">✦</span>
+          <span class="toggle-track"><span></span></span>
+          <span class="moon" aria-hidden="true">☾</span>
+        </button>
+        <a class="button button-small" href="#dashboard">Open app <span>↗</span></a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero shell">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="blink-dot"></span> AI pet wellness companion</div>
+          <h1>Notice the little<br />changes <span>earlier.</span></h1>
+          <p class="hero-lede">
+            PawHealth learns your pet’s normal behavior, then helps you spot possible signs of illness,
+            pain, or discomfort—before small changes become big worries.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#dashboard">Start monitoring <span>→</span></a>
+            <a class="text-link" href="#how-it-works"><span class="play">▶</span> See how it works</a>
+          </div>
+          <div class="trust-row">
+            <div class="avatar-stack" aria-hidden="true">
+              <span>🐶</span><span>🐱</span><span>🐕</span>
+            </div>
+            <div>
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p>Made for curious pet parents</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Pixel art dog and cat being gently monitored by PawHealth AI">
+          <div class="pixel-spark spark-a">✦</div>
+          <div class="pixel-spark spark-b">+</div>
+          <div class="scan-tag tag-a"><span></span> posture / normal</div>
+          <div class="scan-tag tag-b"><span></span> activity / 76%</div>
+          <div class="scan-frame">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div class="scan-line"></div>
+            <svg class="pet-art" viewBox="0 0 360 260" role="img" aria-label="A happy pixel art corgi and cat">
+              <g class="shadow-pixels" fill="currentColor">
+                <rect x="42" y="227" width="126" height="12" />
+                <rect x="192" y="229" width="120" height="12" />
+                <rect x="65" y="239" width="76" height="7" />
+                <rect x="213" y="241" width="79" height="7" />
+              </g>
+              <g class="dog-sprite" shape-rendering="crispEdges">
+                <path fill="#7f3f22" d="M57 82h20V57h20v13h52V57h20v25h19v84h-16v57H67v-57H49V98h8z"/>
+                <path fill="#f48345" d="M69 89h20V70h13v15h41V70h13v19h20v72h-18v54H82v-54H62V101h7z"/>
+                <path fill="#fff0db" d="M94 100h52v13h13v46h-13v27H95v-27H81v-46h13zm-11 90h21v25H83zm55 0h20v25h-20z"/>
+                <rect fill="#24152f" x="85" y="115" width="13" height="13"/>
+                <rect fill="#24152f" x="143" y="115" width="13" height="13"/>
+                <rect fill="#24152f" x="111" y="141" width="19" height="14"/>
+                <rect fill="#ff5d8d" x="116" y="155" width="10" height="11"/>
+                <rect fill="#ff4f86" x="66" y="165" width="98" height="12"/>
+                <rect fill="#ffbb56" x="111" y="163" width="13" height="20"/>
+                <rect fill="#fff7eb" x="91" y="109" width="5" height="5"/>
+                <rect fill="#fff7eb" x="149" y="109" width="5" height="5"/>
+              </g>
+              <g class="cat-sprite" shape-rendering="crispEdges">
+                <path fill="#474059" d="M210 90h18V62h17l14 19h31l15-19h17v29h16v75h-14v58h-99v-58h-15z"/>
+                <path fill="#81758f" d="M222 95h14V77l17 19h42l15-19v19h15v63h-17v56h-70v-56h-16z"/>
+                <path fill="#fff1e9" d="M242 116h64v12h12v35h-16v26h-54v-26h-17v-35h11z"/>
+                <rect fill="#24152f" x="239" y="122" width="12" height="12"/>
+                <rect fill="#24152f" x="298" y="122" width="12" height="12"/>
+                <rect fill="#ff6998" x="269" y="143" width="13" height="10"/>
+                <rect fill="#ff4f86" x="231" y="166" width="86" height="11"/>
+                <rect fill="#ffc05c" x="269" y="164" width="12" height="18"/>
+                <rect fill="#fff" x="245" y="119" width="4" height="4"/>
+                <rect fill="#fff" x="304" y="119" width="4" height="4"/>
+                <rect fill="#fff1e9" x="243" y="189" width="18" height="27"/>
+                <rect fill="#fff1e9" x="292" y="189" width="18" height="27"/>
+              </g>
+            </svg>
+          </div>
+          <div class="floating-score">
+            <span class="mini-pulse">♥</span>
+            <div><strong>All looks good</strong><small>Live wellness check</small></div>
+            <b>92</b>
+          </div>
+        </div>
+      </section>
+
+      <section class="logo-strip" aria-label="Core product features">
+        <div class="shell feature-strip">
+          <span><b>✣</b> Personalized baseline</span>
+          <i></i>
+          <span><b>◉</b> Gentle AI monitoring</span>
+          <i></i>
+          <span><b>♥</b> Built for dogs + cats</span>
+          <i></i>
+          <span><b>✚</b> Vet-friendly reports</span>
+        </div>
+      </section>
+
+      <section class="section shell" id="how-it-works">
+        <div class="section-heading centered">
+          <div class="eyebrow peach">How PawHealth works</div>
+          <h2>From everyday moments<br />to <span>useful insights.</span></h2>
+          <p>No complicated setup. Just check in, build a baseline, and follow the changes that matter.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <div class="step-icon camera-icon"><span></span></div>
+            <h3>Capture</h3>
+            <p>Upload a photo, short video, or use a live camera check-in.</p>
+            <span class="step-arrow">→</span>
+          </article>
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <div class="step-icon brain-icon">AI</div>
+            <h3>Analyze</h3>
+            <p>Real computer vision extracts posture curvature, stance symmetry, and gait.</p>
+            <span class="step-arrow">→</span>
+          </article>
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <div class="step-icon heart-icon">♥</div>
+            <h3>Compare</h3>
+            <p>Changes are measured against breed standards and your pet's baseline.</p>
+            <span class="step-arrow">→</span>
+          </article>
+          <article class="step-card">
+            <span class="step-number">04</span>
+            <div class="step-icon report-icon">▤</div>
+            <h3>Consult</h3>
+            <p>Export a clinical PDF report or shareable live link ready for your veterinarian.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="dashboard-section" id="dashboard">
+        <div class="section-heading centered shell">
+          <div class="eyebrow">Your pet’s story, in pixels</div>
+          <h2>One calm place to see<br /><span>what’s changing.</span></h2>
+        </div>
+
+        <div class="dashboard-window shell">
+          <aside class="app-sidebar">
+            <a class="brand app-brand" href="#top">
+              <span class="brand-mark"><span>♥</span></span>
+              <span class="brand-name">Paw<span>Health</span></span>
+            </a>
+            <nav aria-label="Application navigation">
+              <button class="active" type="button" data-nav="overview" aria-label="Overview" title="Overview"><span>⌂</span> Overview</button>
+              <button type="button" data-nav="pets" aria-label="My pets" title="My pets"><span>♙</span> My pets <b data-pets-count>2</b></button>
+              <button type="button" data-nav="analysis" aria-label="AI analysis" title="AI analysis"><span>✦</span> AI analysis</button>
+              <button type="button" data-nav="logs" aria-label="Clinical Logs" title="Clinical Logs"><span>📋</span> Logs</button>
+              <button type="button" data-nav="growth" aria-label="Growth Analytics" title="Growth Analytics"><span>📈</span> Growth</button>
+              <button type="button" data-nav="reminders" aria-label="Reminders" title="Reminders"><span>◷</span> Reminders</button>
+              <button type="button" data-nav="cloud" aria-label="Cloud Sync & Backup" title="Cloud Sync"><span>☁️</span> Cloud Sync</button>
+              <button type="button" data-nav="reports" aria-label="Vet Reports" title="Vet Reports"><span>▤</span> Reports</button>
+            </nav>
+            <div class="sidebar-tip">
+              <span>♥</span>
+              <p>Small changes<br />can say a lot.</p>
+              <small>Keep checking in.</small>
+            </div>
+            <button class="user-row" type="button">
+              <span class="user-avatar">HP</span>
+              <span><strong>Harshika</strong><small>Pet parent</small></span>
+              <b>•••</b>
+            </button>
+          </aside>
+
+          <div class="app-main">
+            <header class="app-topbar">
+              <div>
+                <p data-current-date>Saturday, 22 August</p>
+                <h3>Good morning, Harshika! <span>✦</span></h3>
+              </div>
+              <div class="topbar-actions">
+                <button type="button" aria-label="Active Reminders Alert" data-open-reminders title="Reminders Alert">⏰<i></i></button>
+                <button class="add-pet" type="button" data-open-add-pet><span>+</span> Add pet</button>
+              </div>
+            </header>
+
+            <!-- Dynamic Species / Pet Switcher Tabs -->
+            <div class="species-switch" role="tablist" aria-label="Choose pet" data-species-switch>
+              <!-- Populated dynamically from storage -->
+            </div>
+
+            <div class="pet-space dog-space" data-pet-space>
+              <div class="pet-space-heading">
+                <span data-space-icon aria-hidden="true">♥</span>
+                <div><small data-space-label>Dog wellness space</small><strong data-space-title>Milo’s daily view</strong></div>
+                <button class="edit-pet-btn" type="button" data-open-edit-pet>✎ Edit pet profile</button>
+              </div>
+              <div class="pet-tabs" aria-label="Selected pet" data-pet-tabs-container>
+                <!-- Dynamic pet tabs rendered here -->
+              </div>
+            </div>
+
+            <div class="dashboard-label-row">
+              <div><span class="live-dot"></span><strong>Today’s wellness overview</strong><small data-last-updated>Updated just now</small> <span class="badge-pill badge-mild" data-dashboard-confidence-badge hidden></span></div>
+              <div class="dashboard-actions-row">
+                <button type="button" class="dash-action-btn danger-pulse" data-open-emergency title="Emergency 24/7 clinic locator and triage"><span>🚨</span> Emergency Vet</button>
+                <button type="button" class="dash-action-btn" data-open-symptom-checker title="AI-Assisted Symptom Guide & Triage"><span>🩺</span> AI Triage</button>
+                <button type="button" class="dash-action-btn" data-open-growth title="Weight trajectory & breed corridor analytics"><span>📈</span> Growth</button>
+                <button type="button" class="dash-action-btn" data-open-logs><span>📋</span> Clinical Logs</button>
+                <button type="button" class="dash-action-btn" data-open-reminders><span>⏰</span> Reminders</button>
+                <button type="button" class="dash-action-btn" data-open-vet-prep title="Generate pre-visit vet checklist"><span>🩺</span> Vet Prep</button>
+                <button type="button" class="dash-action-btn" data-open-photo-compare title="Side-by-side pet photo timeline"><span>🖼️</span> Photo Compare</button>
+                <button type="button" class="dash-action-btn" data-open-household title="Multi-pet household &amp; family role sharing"><span>🏠</span> <span data-role-badge>Household</span></button>
+                <button type="button" class="dash-action-btn" data-open-cloud><span>☁️</span> Cloud Sync</button>
+                <button type="button" class="dash-action-btn" data-open-share><span>🔗</span> Share Vet Link</button>
+                <button type="button" class="dash-action-btn" data-reset-demo title="Restore factory demo pets, logs, and reminders"><span>↺</span> Reset Demo</button>
+                <button type="button" class="dash-action-btn primary" data-download-report><span>▤</span> Download Vet PDF</button>
+              </div>
+            </div>
+            <div class="role-readonly-banner" data-role-banner hidden></div>
+
+            <div class="dashboard-grid">
+              <div class="metrics-grid">
+                <article class="metric-card pink">
+                  <div class="metric-top"><span class="metric-icon">♥</span><small>Illness risk</small><b>•••</b></div>
+                  <div class="metric-value"><strong data-metric="risk">18<span>%</span></strong><i data-status="risk">Low risk</i></div>
+                  <div class="pixel-bars"><span></span><span></span><span></span><span></span><span></span></div>
+                </article>
+                <article class="metric-card orange">
+                  <div class="metric-top"><span class="metric-icon">✦</span><small>Discomfort</small><b>•••</b></div>
+                  <div class="metric-value"><strong data-metric="pain">42<span>%</span></strong><i data-status="pain">Monitor</i></div>
+                  <div class="pixel-bars medium"><span></span><span></span><span></span><span></span><span></span></div>
+                </article>
+                <article class="metric-card green">
+                  <div class="metric-top"><span class="metric-icon">↗</span><small>Activity level</small><b>•••</b></div>
+                  <div class="metric-value"><strong data-metric="activity">76<span>%</span></strong><i data-status="activity">Good</i></div>
+                  <div class="pixel-bars high"><span></span><span></span><span></span><span></span><span></span></div>
+                </article>
+              </div>
+
+              <article class="chart-card">
+                <div class="chart-header">
+                  <div><small data-chart-title>Weekly activity</small><strong><span data-metric="steps">5,940</span> movement units</strong></div>
+                  <div class="range-toggle"><button class="active" type="button">7D</button><button type="button">24H</button></div>
+                </div>
+                <div class="chart-wrap">
+                  <div class="chart-y"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+                  <svg class="line-chart" viewBox="0 0 520 190" preserveAspectRatio="none" aria-label="Activity trend over seven days">
+                    <defs>
+                      <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#ff4f86" stop-opacity=".45"/>
+                        <stop offset="1" stop-color="#ff4f86" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                    <g class="grid-lines"><path d="M0 20H520M0 58H520M0 96H520M0 134H520M0 172H520"/></g>
+                    <path class="chart-area" d="M0 142 L86 111 L173 65 L260 124 L346 54 L433 103 L520 75 L520 190 L0 190Z"/>
+                    <path class="chart-path" d="M0 142 L86 111 L173 65 L260 124 L346 54 L433 103 L520 75"/>
+                    <g class="chart-points"><circle cx="0" cy="142" r="5"/><circle cx="86" cy="111" r="5"/><circle cx="173" cy="65" r="5"/><circle cx="260" cy="124" r="5"/><circle cx="346" cy="54" r="5"/><circle cx="433" cy="103" r="5"/><circle cx="520" cy="75" r="5"/></g>
+                  </svg>
+                  <div class="chart-x"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+                </div>
+              </article>
+
+              <article class="baseline-card" id="baseline">
+                <div class="baseline-visual">
+                  <span class="orbit one"></span><span class="orbit two"></span>
+                  <div class="mini-dog" data-pet-art role="img" aria-label="Pet art">🐕</div>
+                </div>
+                <div class="baseline-copy">
+                  <div class="eyebrow tiny">Personal & Breed Baseline</div>
+                  <h4>We learn what<br />“normal” means for <em data-pet-name>Milo</em>.</h4>
+                  <p>Age, breed, routines, and personality all matter. Every insight is compared to both personal trends and certified breed baselines.</p>
+                  <div class="baseline-stats">
+                    <span><small>Usual activity</small><strong data-metric="usual">8,200</strong></span>
+                    <span><small>Today</small><strong data-metric="today">5,940</strong></span>
+                    <span><small>Change</small><strong class="orange-text" data-metric="change">−28%</strong></span>
+                  </div>
+
+                  <!-- Breed specific telemetry -->
+                  <div class="breed-baseline-section" style="margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 10px;">
+                    <small style="font-weight: 700; color: var(--pink-deep); font-size: 10px;">BREED CLINICAL WATCHPOINTS (<span data-breed-name-display>Golden Retriever</span>)</small>
+                    <div class="breed-pill-row" data-breed-tags>
+                      <!-- Injected via app.js -->
+                    </div>
+                    <ul class="breed-watchpoint-list" data-breed-watchpoints>
+                      <!-- Injected via app.js -->
+                    </ul>
+                  </div>
+                </div>
+              </article>
+
+              <article class="insight-card">
+                <div class="insight-heading"><span>✦</span><div><small>AI observation</small><strong data-insight-title>Possible discomfort indicators</strong></div><i data-insight-level>MONITOR</i></div>
+                <p data-insight-copy><em data-pet-name>Milo</em> is moving a little less than usual, with a slight posture change after resting. Monitor for the next 24–48 hours.</p>
+                <div class="reason-pills" data-reasons><span>↘ Activity −28%</span><span>⌁ Slight posture shift</span><span>◷ Since yesterday</span></div>
+                <button class="scan-button" type="button"><span>✣</span><b>Run Real Vision AI Check</b><small>Computer Vision · Pose & Gait Biometrics</small></button>
+              </article>
+            </div>
+
+            <!-- Unified Pet Health Timeline Section -->
+            <section class="timeline-section" id="health-timeline" aria-label="Pet Health Timeline">
+              <div class="timeline-card">
+                <div class="timeline-top-bar">
+                  <div>
+                    <div class="eyebrow tiny" style="margin-bottom: 2px;">UNIFIED CLINICAL DOSSIER</div>
+                    <h3 class="timeline-main-title">🐾 Complete Pet Health Timeline</h3>
+                    <p class="timeline-desc">Chronological health history combining vaccinations, deworming schedules, medication logs, weight checkpoints, clinic visits, and AI scans.</p>
+                  </div>
+                  <div class="timeline-meta-count">
+                    <span class="live-dot"></span>
+                    <strong data-timeline-count>Loading events...</strong>
+                  </div>
+                </div>
+
+                <div class="timeline-controls-bar">
+                  <div class="timeline-filter-pills" role="tablist" aria-label="Filter timeline events">
+                    <button class="t-filter-pill active" type="button" data-timeline-filter="all">All Events</button>
+                    <button class="t-filter-pill" type="button" data-timeline-filter="preventive">💉 Vaccines & Deworming</button>
+                    <button class="t-filter-pill" type="button" data-timeline-filter="meds">💊 Medications</button>
+                    <button class="t-filter-pill" type="button" data-timeline-filter="vet">🩺 Vet Visits & Bookings</button>
+                    <button class="t-filter-pill" type="button" data-timeline-filter="weight">⚖️ Weight Trajectory</button>
+                    <button class="t-filter-pill" type="button" data-timeline-filter="symptoms">⚠️ Symptoms & Scans</button>
+                  </div>
+
+                  <div class="timeline-search-box">
+                    <input type="text" id="timeline-search-input" class="retro-input" placeholder="🔍 Search records, medications, doctors..." aria-label="Search timeline" />
+                  </div>
+                </div>
+
+                <div class="timeline-feed-wrap">
+                  <div class="timeline-feed" id="timeline-feed-container">
+                    <!-- Injected dynamically via TimelineManager -->
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="safety-section shell">
+        <div class="safety-card">
+          <div class="safety-icon">✚</div>
+          <div>
+            <div class="eyebrow tiny">A gentle reminder</div>
+            <h2>Awareness, not a diagnosis.</h2>
+            <p>PawHealth helps surface observable behavioral changes and posture shifts. It does not replace professional veterinary care.</p>
+          </div>
+          <button class="text-link" type="button" data-download-report>Generate Vet Summary <span>→</span></button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-content">
+        <div class="brand">
+          <span class="brand-mark"><span>♥</span></span>
+          <span class="brand-name">Paw<span>Health</span></span>
+        </div>
+        <p>Care. Detect. Protect. <span>♥</span></p>
+        <small>© 2026 PawHealth · Informational pet wellness tracker · Not veterinary medical advice.</small>
+      </div>
+    </footer>
+
+    <!-- AI Computer Vision & Biomechanics Modal -->
+    <div class="scan-modal" role="dialog" aria-modal="true" aria-labelledby="scan-title" hidden>
+      <div class="modal-backdrop"></div>
+      <div class="modal-card">
+        <button class="modal-close" type="button" aria-label="Close">×</button>
+        <div class="modal-scan-icon"><span>✣</span><i></i></div>
+        <div class="eyebrow tiny">AI Vision & Biomechanics Check</div>
+        <h2 id="scan-title">Start a new wellness check</h2>
+        <p>Choose an input to analyze real posture alignment, dorsal spine curvature, limb loading symmetry, and facial cues.</p>
+        
+        <div class="upload-options">
+          <button type="button" data-input="photo"><span>▣</span><strong>Photo</strong><small>JPG, PNG or WebP</small></button>
+          <button type="button" data-input="video"><span>▶</span><strong>Video</strong><small>Up to 2 min (gait flow)</small></button>
+          <button type="button" data-input="live"><span>◉</span><strong>Live</strong><small>Use camera</small></button>
+        </div>
+
+        <input id="photo-upload" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+        <input id="video-upload" type="file" accept="video/*" hidden />
+        
+        <div class="media-stage" hidden>
+          <div class="media-stage-top">
+            <span><i></i><b data-media-kind>Photo selected</b></span>
+            <button type="button" data-replace-media>Choose another</button>
+          </div>
+
+          <div class="vision-controls-bar">
+            <button class="hud-toggle-btn active" type="button" data-toggle-hud>
+              <span>👁</span> Vision Skeleton HUD: <strong>ON</strong>
+            </button>
+            <div class="api-key-input-row">
+              <label for="gemini-key-input">Gemini Vision AI (Primary Engine · session only):</label>
+              <input id="gemini-key-input" type="password" placeholder="Paste Gemini API key (required for real vision analysis)" autocomplete="off" title="Primary vision model. Held in memory only and cleared when the tab closes. Sent as x-goog-api-key to Google or your configured proxy." />
+              <span class="security-shield" title="Key held in memory only. Never written to localStorage or disk. For server-side key security, set a Proxy Endpoint URL.">🔒 Session-only</span>
+            </div>
+            <div class="api-key-input-row" style="margin-top:4px;">
+              <label for="gemini-model-select">Gemini Vision Model:</label>
+              <select id="gemini-model-select" class="retro-select" style="font-size: 11px; padding: 4px 6px;">
+                <option value="gemini-3.7-flash" selected>gemini-3.7-flash (Current — Recommended)</option>
+                <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+                <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+              </select>
+            </div>
+            <div class="api-key-input-row" style="margin-top:4px;">
+              <label for="proxy-url-input">Proxy Endpoint (optional — for server-side key security):</label>
+              <input id="proxy-url-input" type="url" placeholder="https://your-proxy.example.com/gemini" autocomplete="off" title="If set, vision requests are sent here instead of directly to Google. Your server holds the actual Gemini key — the browser never sees it." />
+            </div>
+            <label style="display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 10.5px; color: var(--ink-soft); cursor: pointer;">
+              <input type="checkbox" id="allow-heuristic-fallback" />
+              <span>Allow experimental offline 2D heuristic fallback when no Gemini key/proxy is set (~50% unseen accuracy; demo only)</span>
+            </label>
+          </div>
+
+          <div class="media-preview">
+            <img alt="Selected pet media preview" hidden />
+            <video playsinline muted controls hidden></video>
+            <canvas hidden></canvas>
+            <div class="media-scanner" aria-hidden="true"><span></span></div>
+          </div>
+
+          <!-- Alert displayed when NO PET is detected in image -->
+          <div class="no-animal-alert-card" data-no-animal-alert hidden>
+            <div class="no-animal-badge">⚠️ NO PET DETECTED</div>
+            <h4>Subject Identified: <span data-detected-subject>Non-pet subject</span></h4>
+            <p data-no-animal-desc>PawHealth requires a clear photo or video of your dog or cat in frame. No posture or gait changes were logged to your pet's baseline.</p>
+          </div>
+
+          <!-- Mandatory Pet Verification Gate: The primary protection against non-pet photos -->
+          <div class="pet-confirm-gate" data-pet-confirm-row hidden>
+            <div class="confirm-gate-header">
+              <span class="gate-icon">🐾</span>
+              <div>
+                <strong>Animal Verification Gate (Mandatory)</strong>
+                <small style="display:block; color: var(--ink-soft); font-size: 10px;">Rough 2D pixel heuristics (~50% on unseen photos) cannot reliably separate pets from objects or people. Your confirmation is the real gate; add a Gemini key for real AI classification.</small>
+              </div>
+            </div>
+            <p class="confirm-gate-desc" style="font-size: 11px; margin: 8px 0; color: var(--ink);">
+              Does this image show only <strong data-confirm-pet-name>Milo</strong> (no people, crafts, weaving, or unrelated subjects)?
+            </p>
+            <div class="confirm-gate-buttons" style="display: flex; gap: 8px; margin-top: 6px;">
+              <button type="button" class="gate-btn gate-btn-yes" id="btn-confirm-is-pet" style="flex: 1; padding: 7px 10px; font-size: 11px; cursor: pointer;">
+                <span>✓</span> Yes, this is only <span data-confirm-pet-name>Milo</span>
+              </button>
+              <button type="button" class="gate-btn gate-btn-no" id="btn-confirm-not-pet" style="flex: 1; padding: 7px 10px; font-size: 11px; cursor: pointer;">
+                <span>✕</span> No, this is a person / object
+              </button>
+            </div>
+            <input type="checkbox" id="pet-confirm-check" hidden />
+          </div>
+
+          <div class="media-file-row">
+            <span><strong data-media-name>pet-check.jpg</strong><small data-media-meta>Ready to analyze</small></span>
+            <button type="button" data-capture-frame hidden>Capture frame</button>
+            <button class="analyze-media" type="button" data-analyze-media>Run Vision Analysis <span>→</span></button>
+          </div>
+
+          <!-- Prominent Post-Scan Visual Confidence Banner (Shown on Every Scan) -->
+          <div class="cv-confidence-banner" data-confidence-banner hidden>
+            <div class="cv-confidence-head">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <span data-confidence-score-big class="cv-confidence-score-big">--%</span>
+                <strong data-confidence-title>Confidence: --</strong>
+              </div>
+              <span data-confidence-mode-pill class="badge-pill badge-moderate">ROUGH HEURISTIC</span>
+            </div>
+            <div class="cv-confidence-track">
+              <div data-confidence-bar class="cv-confidence-bar"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <small data-confidence-disclaimer class="cv-confidence-disclaimer" style="flex: 1;">Rough 2D contour heuristic (~50% accuracy on unseen photos). Add a Gemini key for real AI subject &amp; posture analysis.</small>
+              <button type="button" class="retro-btn" data-focus-gemini-key hidden style="font-size: 9.5px; padding: 4px 8px;">🔑 Add Gemini Key</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Vision Telemetry Output Card -->
+          <div class="cv-results-card" data-cv-results hidden>
+            <h4>✦ Biomechanical Findings</h4>
+            <div class="cv-metric-grid">
+              <div class="cv-metric-box">
+                <small>Breed estimate from photo</small>
+                <strong data-res-breed>Unavailable without Gemini Vision</strong>
+              </div>
+              <div class="cv-metric-box">
+                <small>Analysis Confidence</small>
+                <strong data-res-confidence>90% (HIGH)</strong>
+              </div>
+              <div class="cv-metric-box">
+                <small>Spine Kyphosis / Hunch</small>
+                <strong data-res-hunch>0%</strong>
+              </div>
+              <div class="cv-metric-box">
+                <small>Bilateral Stance Symmetry</small>
+                <strong data-res-symmetry>100%</strong>
+              </div>
+              <div class="cv-metric-box">
+                <small>Grimace / Facial Tension</small>
+                <strong data-res-grimace>0/10</strong>
+              </div>
+            </div>
+            <p data-res-summary style="font-size: 11px; margin: 0; color: var(--ink-soft);"></p>
+          </div>
+        </div>
+
+        <p class="media-error" role="alert" hidden></p>
+        <small class="modal-note">⚠️ Note: Computer Vision biometrics are observational and do not constitute veterinary medical diagnosis.</small>
+      </div>
+    </div>
+
+    <!-- Add / Edit Pet Modal -->
+    <div class="paw-modal" id="pet-modal" role="dialog" aria-modal="true" aria-labelledby="pet-modal-title" hidden>
+      <div class="modal-backdrop"></div>
+      <div class="modal-card">
+        <button class="modal-close" type="button" aria-label="Close" data-close-pet-modal>×</button>
+        <div class="modal-header-row">
+          <h3 id="pet-modal-title">Add New Pet</h3>
+          <span style="font-size: 10px; color: var(--pink-deep); font-weight: 700;">🐾 PAW PROFILE</span>
+        </div>
+
+        <form id="pet-form">
+          <input type="hidden" id="pet-form-id" value="" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="pet-form-name">Pet Name *</label>
+              <input class="retro-input" id="pet-form-name" type="text" required placeholder="e.g. Milo, Luna, Bella" />
+            </div>
+
+            <div class="form-group">
+              <label for="pet-form-species">Species *</label>
+              <select class="retro-select" id="pet-form-species">
+                <option value="Dog">Dog 🐕</option>
+                <option value="Cat">Cat 🐈</option>
+                <option value="Rabbit">Rabbit 🐇</option>
+                <option value="Bird">Bird 🦜</option>
+                <option value="Other">Other Pet 🐾</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="pet-form-breed">Breed Reference *</label>
+              <select class="retro-select" id="pet-form-breed">
+                <!-- Dynamically populated from breeds.js -->
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="pet-form-age">Age (Years) *</label>
+              <input class="retro-input" id="pet-form-age" type="number" step="0.5" min="0.1" max="25" value="3" required />
+            </div>
+
+            <div class="form-group">
+              <label for="pet-form-weight">Weight (kg) *</label>
+              <input class="retro-input" id="pet-form-weight" type="number" step="0.1" min="0.5" max="100" value="12" required />
+            </div>
+
+            <div class="form-group">
+              <label for="pet-form-gender">Gender / Status</label>
+              <select class="retro-select" id="pet-form-gender">
+                <option value="Neutered Male">Neutered Male</option>
+                <option value="Spayed Female">Spayed Female</option>
+                <option value="Intact Male">Intact Male</option>
+                <option value="Intact Female">Intact Female</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="pet-form-art">Pet Icon / Sprite</label>
+              <select class="retro-select" id="pet-form-art">
+                <option value="🐕">🐕 Dog</option>
+                <option value="🐶">🐶 Puppy</option>
+                <option value="🐈">🐈 Cat</option>
+                <option value="🐱">🐱 Kitten</option>
+                <option value="🐇">🐇 Bunny</option>
+                <option value="🐾">🐾 Paws</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="pet-form-usual">Target Daily Activity Units</label>
+              <input class="retro-input" id="pet-form-usual" type="number" step="100" min="1000" max="30000" value="7000" />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="pet-form-notes">Special Clinical or Behavioral Notes</label>
+              <textarea class="retro-textarea" id="pet-form-notes" placeholder="e.g. History of sensitive stomach, dislikes cold weather, prone to morning stiffness..."></textarea>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button class="retro-btn danger" type="button" id="btn-delete-pet" hidden>Delete Pet</button>
+            <button class="retro-btn" type="button" data-close-pet-modal>Cancel</button>
+            <button class="retro-btn pink" type="submit" id="btn-save-pet">Save Pet</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Symptom, Vet Visit, Weight & Appetite Logs Modal -->
+    <div class="paw-modal" id="logs-modal" role="dialog" aria-modal="true" aria-labelledby="logs-modal-title" hidden>
+      <div class="modal-backdrop"></div>
+      <div class="modal-card">
+        <button class="modal-close" type="button" aria-label="Close" data-close-logs-modal>×</button>
+        <div class="modal-header-row">
+          <h3 id="logs-modal-title">Clinical & Observation Logs</h3>
+          <span style="font-size: 10px; color: var(--pink-deep); font-weight: 700;">🐾 <span data-active-pet-label>Milo</span></span>
+        </div>
+
+        <div class="modal-tabs">
+          <button class="modal-tab-btn active" type="button" data-log-tab="symptoms">Symptom History Timeline</button>
+          <button class="modal-tab-btn" type="button" data-log-tab="vet-visits">Vet Visits</button>
+          <button class="modal-tab-btn" type="button" data-log-tab="weight">Weight Tracker</button>
+          <button class="modal-tab-btn" type="button" data-log-tab="appetite">Appetite Log</button>
+        </div>
+
+        <!-- 1. Symptoms History Timeline View -->
+        <div id="logs-symptoms-view">
+          <div class="symptom-timeline-toolbar">
+            <div class="symptom-severity-summary" id="symptom-severity-summary"></div>
+            <div class="symptom-filter-pills">
+              <button type="button" class="t-filter-pill active" data-sym-filter="All">All</button>
+              <button type="button" class="t-filter-pill" data-sym-filter="Mild">Mild</button>
+              <button type="button" class="t-filter-pill" data-sym-filter="Moderate">Moderate</button>
+              <button type="button" class="t-filter-pill" data-sym-filter="Severe">Severe</button>
+            </div>
+          </div>
+          <div class="symptom-timeline-feed" id="symptoms-list-container">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <form id="add-symptom-form" style="border-top: 2px dashed var(--line); padding-top: 14px;">
+            <div style="font-family: 'Press Start 2P'; font-size: 8px; margin-bottom: 10px; color: var(--pink-deep);">+ Record Observed Symptom</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="sym-category">Symptom Category</label>
+                <select class="retro-select" id="sym-category">
+                  <option value="Mobility / Stiff Gait">Mobility / Stiff Gait</option>
+                  <option value="Limping / Favoring Leg">Limping / Favoring Leg</option>
+                  <option value="Lethargy / Low Energy">Lethargy / Low Energy</option>
+                  <option value="Appetite / Eating">Appetite / Eating</option>
+                  <option value="Vomiting / Nausea">Vomiting / Nausea</option>
+                  <option value="Coughing / Breathing">Coughing / Breathing</option>
+                  <option value="Scratching / Ears / Skin">Scratching / Ears / Skin</option>
+                  <option value="Vocalizing / Restlessness">Vocalizing / Restlessness</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="sym-severity">Observed Severity</label>
+                <select class="retro-select" id="sym-severity">
+                  <option value="Mild">Mild</option>
+                  <option value="Moderate">Moderate</option>
+                  <option value="Severe">Severe (Consider Vet)</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="sym-notes">Observation Details</label>
+                <textarea class="retro-textarea" id="sym-notes" required placeholder="What did you notice? How long did it last? Any context?"></textarea>
+              </div>
+            </div>
+            <div class="modal-actions" style="margin-top: 10px; padding-top: 10px;">
+              <button class="retro-btn pink" type="submit">+ Save Symptom Log</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 2. Vet Visits & Appointments View -->
+        <div id="logs-vet-view" hidden>
+          <div style="margin-bottom: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <strong style="font-size: 11px; text-transform: uppercase; color: var(--pink-deep);">📅 Upcoming Scheduled Appointments</strong>
+            </div>
+            <div class="item-card-list" id="appointments-list-container">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <form id="add-apt-form" style="background: var(--paper-soft); border: 1.5px solid var(--line); padding: 12px; margin-top: 10px; margin-bottom: 20px;">
+              <div style="font-family: 'Press Start 2P'; font-size: 8px; margin-bottom: 8px; color: var(--green);">+ Book Upcoming Appointment</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="apt-date">Date *</label>
+                  <input class="retro-input" id="apt-date" type="date" required />
+                </div>
+                <div class="form-group">
+                  <label for="apt-time">Time</label>
+                  <input class="retro-input" id="apt-time" type="time" value="10:00" />
+                </div>
+                <div class="form-group">
+                  <label for="apt-clinic">Clinic *</label>
+                  <input class="retro-input" id="apt-clinic" type="text" required placeholder="e.g. Oakwood Animal Hospital" />
+                </div>
+                <div class="form-group">
+                  <label for="apt-doctor">Veterinarian</label>
+                  <input class="retro-input" id="apt-doctor" type="text" placeholder="e.g. Dr. Sarah Bennett" />
+                </div>
+                <div class="form-group">
+                  <label for="apt-reason">Reason *</label>
+                  <input class="retro-input" id="apt-reason" type="text" required placeholder="e.g. Vaccination booster, dental cleaning, skin check" />
+                </div>
+                <div class="form-group">
+                  <label for="apt-type">Appointment Type</label>
+                  <select class="retro-select" id="apt-type">
+                    <option value="Annual Wellness">Annual Wellness Exam</option>
+                    <option value="Vaccination">Vaccination / Booster</option>
+                    <option value="Follow-up">Follow-up / Recheck</option>
+                    <option value="Dental">Dental Inspection / Cleaning</option>
+                    <option value="Sick Visit / Urgency">Sick Visit / Urgency</option>
+                  </select>
+                </div>
+                <div class="form-group full-width">
+                  <label for="apt-notes">Pre-visit Notes / Questions for Doctor</label>
+                  <input class="retro-input" id="apt-notes" type="text" placeholder="Questions to ask, symptoms observed, food sample to bring" />
+                </div>
+              </div>
+              <div class="modal-actions" style="margin-top: 8px; padding-top: 6px;">
+                <button class="retro-btn green" type="submit">📅 Book Appointment (.ics ready)</button>
+              </div>
+            </form>
+          </div>
+
+          <strong style="font-size: 11px; text-transform: uppercase; color: var(--ink-soft); display: block; margin-bottom: 8px;">📋 Past Clinic Visit History</strong>
+          <div class="item-card-list" id="vet-visits-list-container">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <form id="add-vet-form" style="border-top: 2px dashed var(--line); padding-top: 14px; margin-top: 14px;">
+            <div style="font-family: 'Press Start 2P'; font-size: 8px; margin-bottom: 10px; color: var(--pink-deep);">+ Record Completed Vet Visit</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="vet-clinic">Clinic Name</label>
+                <input class="retro-input" id="vet-clinic" type="text" required placeholder="e.g. VCA Animal Hospital" />
+              </div>
+
+              <div class="form-group">
+                <label for="vet-doctor">Doctor Name</label>
+                <input class="retro-input" id="vet-doctor" type="text" placeholder="e.g. Dr. Jennifer Smith, DVM" />
+              </div>
+
+              <div class="form-group">
+                <label for="vet-reason">Reason for Visit</label>
+                <input class="retro-input" id="vet-reason" type="text" required placeholder="e.g. Annual exam, limping check, vaccinations" />
+              </div>
+
+              <div class="form-group">
+                <label for="vet-weight">Recorded Weight (kg)</label>
+                <input class="retro-input" id="vet-weight" type="number" step="0.1" placeholder="31.2" />
+              </div>
+
+              <div class="form-group full-width">
+                <label for="vet-diagnosis">Diagnosis & Vet Recommendations</label>
+                <textarea class="retro-textarea" id="vet-diagnosis" placeholder="What did the veterinarian advise? Prescriptions or follow-up?"></textarea>
+              </div>
+            </div>
+            <div class="modal-actions" style="margin-top: 10px; padding-top: 10px;">
+              <button class="retro-btn pink" type="submit">+ Save Vet Visit Log</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 3. Weight Tracker & Growth View -->
+        <div id="logs-weight-view" hidden>
+          <div id="weight-breed-target-box">
+            <!-- Rendered dynamically based on breeds.js -->
+          </div>
+
+          <div class="item-card-list" id="weight-list-container">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <form id="add-weight-form" style="border-top: 2px dashed var(--line); padding-top: 14px;">
+            <div style="font-family: 'Press Start 2P'; font-size: 8px; margin-bottom: 10px; color: var(--pink-deep);">+ Record Weight Measurement</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="weight-val">Weight (kg) *</label>
+                <input class="retro-input" id="weight-val" type="number" step="0.05" min="0.1" max="120" required placeholder="e.g. 31.5" />
+              </div>
+
+              <div class="form-group">
+                <label for="weight-condition">Body Condition Score (BCS)</label>
+                <select class="retro-select" id="weight-condition">
+                  <option value="5/9 (Ideal)">5/9 (Ideal weight & ribs palpable)</option>
+                  <option value="4/9 (Slightly Lean)">4/9 (Slightly lean)</option>
+                  <option value="6/9 (Slightly Overweight)">6/9 (Slightly overweight)</option>
+                  <option value="7/9 (Heavy)">7/9 (Heavy / Ribs hard to feel)</option>
+                  <option value="3/9 (Underweight)">3/9 (Underweight / prominent ribs)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="weight-date">Date</label>
+                <input class="retro-input" id="weight-date" type="date" />
+              </div>
+
+              <div class="form-group">
+                <label for="weight-notes">Notes / Context</label>
+                <input class="retro-input" id="weight-notes" type="text" placeholder="e.g. Home scale, after morning walk" />
+              </div>
+            </div>
+            <div class="modal-actions" style="margin-top: 10px; padding-top: 10px;">
+              <button class="retro-btn pink" type="submit">+ Save Weight Entry</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 4. Appetite Log View -->
+        <div id="logs-appetite-view" hidden>
+          <div class="item-card-list" id="appetite-list-container">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <form id="add-appetite-form" style="border-top: 2px dashed var(--line); padding-top: 14px;">
+            <div style="font-family: 'Press Start 2P'; font-size: 8px; margin-bottom: 10px; color: var(--pink-deep);">+ Record Meal Appetite</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="app-level">Appetite Level *</label>
+                <select class="retro-select" id="app-level">
+                  <option value="Normal / Finished Bowl">Normal / Finished Bowl</option>
+                  <option value="Partial / Picky Eater">Partial / Picky Eater (Ate half)</option>
+                  <option value="Refused Food / Zero Intake">Refused Food / Zero Intake (Warning)</option>
+                  <option value="Ravenous / Increased Hunger">Ravenous / Increased Hunger</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="app-meal">Meal</label>
+                <select class="retro-select" id="app-meal">
+                  <option value="Breakfast">Breakfast</option>
+                  <option value="Dinner">Dinner</option>
+                  <option value="Lunch">Lunch</option>
+                  <option value="Treat / Snack">Treat / Snack</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="app-food">Diet / Food Given</label>
+                <input class="retro-input" id="app-food" type="text" placeholder="e.g. Dry salmon kibble, chicken wet food" />
+              </div>
+
+              <div class="form-group">
+                <label for="app-notes">Observation Notes</label>
+                <input class="retro-input" id="app-notes" type="text" placeholder="e.g. Ate slower than usual, drank water after" />
+              </div>
+            </div>
+            <div class="modal-actions" style="margin-top: 10px; padding-top: 10px;">
+              <button class="retro-btn pink" type="submit">+ Save Appetite Entry</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Medication & Vaccination Reminders Modal -->
+    <div class="paw-modal" id="reminders-modal" role="dialog" aria-modal="true" aria-labelledby="reminders-modal-title" hidden>
+      <div class="modal-backdrop"></div>
+      <div class="modal-card">
+        <button class="modal-close" type="button" aria-label="Close" data-close-reminders-modal>×</button>
+        <div class="modal-header-row">
+          <h3 id="reminders-modal-title">Vet-Visit, Vaccine Calendar & Reminders</h3>
+          <span style="font-size: 10px; color: var(--pink-deep); font-weight: 700;">🐾 <span data-active-pet-label>Milo</span></span>
+        </div>
+
+        <!-- Due / Overdue Notification Strip -->
+        <div id="reminders-alerts-banner" class="reminders-alerts-banner" hidden>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <div id="reminders-alerts-summary" style="font-size: 11px; font-weight: 700;"></div>
+            <div style="display: flex; gap: 6px; align-items: center;">
+              <button type="button" class="dash-action-btn" id="btn-enable-browser-notifs" style="font-size: 9.5px; padding: 4px 8px;" title="Fires browser alerts while PawHealth is open. Export .ics for phone/OS reminders.">🔔 Enable Open-Tab Alerts</button>
+            </div>
+          </div>
+          <div id="reminders-alerts-list" style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px;"></div>
+        </div>
+
+        <div class="modal-tabs">
+          <button class="modal-tab-btn active" type="button" data-rem-tab="calendar">📅 Calendar & Alerts</button>
+          <button class="modal-tab-btn" type="button" data-rem-tab="meds">Active Medications</button>
+          <button class="modal-tab-btn" type="button" data-rem-tab="vaccines">Vaccination Schedule</button>
+          <button class="modal-tab-btn" type="button" data-rem-tab="deworming">Deworming & Parasites</button>
+        </div>
+
+        <!-- Calendar & Alerts Tab -->
+        <div id="rem-calendar-view">
+          <div class="rem-cal-controls">
+            <button type="button" class="dash-action-btn" id="btn-cal-prev">◀ Prev</button>
+            <strong id="rem-cal-month-label" style="font-family: 'Press Start 2P'; font-size: 10px; color: var(--ink);">December 2026</strong>
+            <div style="display: flex; gap: 6px;">
+              <button type="button" class="dash-action-btn" id="btn-cal-today">Today</button>
+              <button type="button" class="dash-action-btn" id="btn-cal-next">Next ▶</button>
+            </div>
+          </div>
+
+          <div class="rem-cal-legend">
+            <span><i class="cal-dot vac"></i> Vaccine Due</span>
+            <span><i class="cal-dot apt"></i> Vet Visit</span>
+            <span><i class="cal-dot dew"></i> Deworming</span>
+            <span><i class="cal-dot overdue"></i> Overdue</span>
+          </div>
+
+          <div class="rem-cal-weekdays">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="rem-cal-grid" id="rem-cal-grid"></div>
+
+          <div class="rem-cal-agenda" id="rem-cal-agenda">
+            <!-- Selected day or upcoming events rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Medications Tab -->
+        <div id="rem-meds-view" hidden>
+          <div class="item-card-list" id="medications-list-container">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <form id="add-med-form" style="border-top: 2px dashed var(--line); padding-top: 14px;">
+            <div style="font-family: 'Press Start 2P'; font-size: 8px; margin-bottom: 10px; color: var(--pink-deep);">+ Add Medication / Supplement</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="med-name">Medication Name</label>
+                <input class="retro-input" id="med-name" type="text" required placeholder="e.g. Carprofen, Glucosamine, Heartgard" />
+              </div>
+
+              <div class="form-group">
+                <label for="med-dosage">Dosage & Instructions</label>
+                <input class="retro-input" id="med-dosage" type="text" required placeholder="e.g. 25mg with food, 1 chew daily" />
+              </div>
+
+              <div class="form-group full-width">
+                <label for="med-frequency">Frequency</label>
+                <select class="retro-select" id="med-frequency">
+                  <option value="Daily">Daily</option>
+                  <option value="Twice Daily (Morning / Evening)">Twice Daily (Morning / Evening)</option>
+                  <option value="Weekly">Weekly</option>
+                  <option value="Monthly">Monthly</option>
+                  <option value="As Needed (PRN)">As Needed (PRN)</option>
+                </select>
+              </div>
+            </div>
+            <div class="modal-actions" style="margin-top: 10px; padding-top: 10px;">
+              <button class="retro-btn pink" type="submit">+ Save Medication</button>
+            </div>
+          </form>
+
+          <!-- Advisory Weight-Based Medication Dose Calculator -->
+          <div id="dose-calculator-box" style="border-top: 2px dashed var(--line); margin-top: 14px; padding-top: 12px;">
+            <div style="font-family: 'Press Start 2P'; font-size: 8px; margin-bottom: 8px; color: var(--teal);">⚖️ Advisory Dose Calculator (Weight-Based)</div>
+            <div style="background: color-mix(in srgb, var(--orange) 10%, var(--paper-soft)); border: 1.5px solid var(--orange); padding: 6px 10px; font-size: 10px; margin-bottom: 8px;">
+              <strong>ADVISORY ONLY:</strong> Reference ranges below are educational estimates based on pet weight. Always confirm exact mg/kg dosing with your veterinarian before administering any medication.
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end;">
+              <div>
+                <label for="dose-calc-preset" style="font-size: 10px; font-weight: 700; display: block; margin-bottom: 3px;">Reference Supplement / Med</label>
+                <select id="dose-calc-preset" class="retro-select" style="font-size: 10.5px; width: 100%;">
+                  <option value="glucosamine">Glucosamine HCl (20 mg/kg/day)</option>
+                  <option value="omega3">Omega-3 EPA+DHA (50 mg/kg/day)</option>
+                  <option value="diphenhydramine">Diphenhydramine — Vet Check (1–2 mg/kg)</option>
+                  <option value="meloxicam">Meloxicam — Rx Only (0.1 mg/kg/day)</option>
+                </select>
+              </div>
+              <div>
+                <label for="dose-calc-weight" style="font-size: 10px; font-weight: 700; display: block; margin-bottom: 3px;">Pet Weight (kg)</label>
+                <input id="dose-calc-weight" type="number" step="0.1" min="0.5" class="retro-input" style="font-size: 11px; width: 100%;" />
+              </div>
+              <button type="button" class="retro-btn" id="btn-calc-dose" style="font-size: 10px; padding: 7px 10px;">Calculate</button>
+            </div>
+            <div id="dose-calc-output" style="margin-top: 8px; font-size: 11px; font-weight: 700; color: var(--ink);" hidden></div>
+          </div>
+        </div>
+
+        <!-- Vaccines Tab -->
+        <div id="rem-vaccines-view" hidden>
+          <div class="item-card-list" id="vaccines-list-container">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <form id="add-vac-form" style="border-top: 2px dashed var(--line); padding-top: 14px;">
+            <div style="font-family: 'Press Start 2P'; font-size: 8px; margin-bottom: 10px; color: var(--pink-deep);">+ Add Vaccination Record</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="vac-name">Vaccine Name</label>
+                <input class="retro-input" id="vac-name" type="text" required placeholder="e.g. Rabies, DHPP, FVRCP, Bordetella" />
+              </div>
+
+              <div class="form-group">
+                <label for="vac-date-given">Date Administered</label>
+                <input class="retro-input" id="vac-date-given" type="date" required />
+              </div>
+
+              <div class="form-group full-width">
+                <label for="vac-next-due">Next Due Date</label>
+                <input class="retro-input" id="vac-next-due" type="date" required />
+              </div>
+            </div>
+            <div class="modal-actions" style="margin-top: 10px; padding-top: 10px;">
+              <button class="retro-btn pink" type="submit">+ Save Vaccine Record</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Deworming & Parasite Prevention Tab -->
+        <div id="rem-deworming-view" hidden>
+          <div class="item-card-list" id="deworming-list-container">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <form id="add-dew-form" style="border-top: 2px dashed var(--line); padding-top: 14px;">
+            <div style="font-family: 'Press Start 2P'; font-size: 8px; margin-bottom: 10px; color: var(--pink-deep);">+ Add Deworming / Parasite Treatment</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="dew-name">Product / Medication Name *</label>
+                <input class="retro-input" id="dew-name" type="text" required placeholder="e.g. Simparica Trio, Drontal, NexGard Spectra, Revolution" />
+              </div>
+
+              <div class="form-group">
+                <label for="dew-type">Prevention Target</label>
+                <select class="retro-select" id="dew-type">
+                  <option value="Broad-Spectrum (Flea/Tick/Heartworm/Worms)">Broad-Spectrum (Flea/Tick/Heartworm/Worms)</option>
+                  <option value="Internal Dewormer (Round/Hook/Tapeworms)">Internal Dewormer (Round/Hook/Tapeworms)</option>
+                  <option value="Heartworm Preventative">Heartworm Preventative</option>
+                  <option value="Flea & Tick Topical/Chew">Flea & Tick Topical/Chew</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="dew-freq">Schedule Frequency</label>
+                <select class="retro-select" id="dew-freq">
+                  <option value="Monthly">Monthly (Standard)</option>
+                  <option value="Quarterly (Every 3 months)">Quarterly (Every 3 months)</option>
+                  <option value="Bi-annually (Every 6 months)">Bi-annually (Every 6 months)</option>
+                  <option value="Annual">Annual</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="dew-date-given">Date Administered *</label>
+                <input class="retro-input" id="dew-date-given" type="date" required />
+              </div>
+
+              <div class="form-group full-width">
+                <label for="dew-next-due">Next Due Date *</label>
+                <input class="retro-input" id="dew-next-due" type="date" required />
+              </div>
+
+              <div class="form-group full-width">
+                <label for="dew-notes">Administration Notes / Dose Form</label>
+                <input class="retro-input" id="dew-notes" type="text" placeholder="e.g. 1 flavored chew with food, topical between shoulder blades" />
+              </div>
+            </div>
+            <div class="modal-actions" style="margin-top: 10px; padding-top: 10px;">
+              <button class="retro-btn pink" type="submit">+ Save Deworming Record</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cloud Sync & Backup Modal -->
+    <div class="paw-modal" id="cloud-modal" role="dialog" aria-modal="true" aria-labelledby="cloud-modal-title" hidden>
+      <div class="modal-backdrop"></div>
+      <div class="modal-card">
+        <button class="modal-close" type="button" aria-label="Close" data-close-cloud-modal>×</button>
+        <div class="modal-header-row">
+          <h3 id="cloud-modal-title">Data Vault: Backup, Restore & Remote Cloud Sync</h3>
+          <span style="font-size: 10px; color: var(--pink-deep); font-weight: 700;">☁️ SYNC VAULT</span>
+        </div>
+
+        <p style="font-size: 12px; color: var(--ink-soft); line-height: 1.6; margin-bottom: 16px;">
+          Export pet records for offline safety, restore previous backups, or synchronize across mobile and web devices via direct REST API with automatic conflict resolution.
+        </p>
+
+        <!-- Remote HTTP REST API Cloud Sync Section -->
+        <div style="border: 2px solid var(--line); padding: 14px; background: var(--paper-soft); margin-bottom: 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; flex-wrap: wrap;">
+            <strong style="font-size: 12px;">🌐 Remote HTTP Cloud Synchronization</strong>
+            <span style="font-size: 9.5px; color: var(--green); font-weight: 700;">LOCAL-FIRST DEFAULT · E2E SYNC OPTIONAL</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-bottom: 8px;">
+            <div>
+              <label for="cloud-sync-endpoint" style="font-size: 10px; font-weight: bold; display: block; margin-bottom: 2px;">Sync Endpoint URL:</label>
+              <input type="url" id="cloud-sync-endpoint" class="retro-input" placeholder="https://api.clinic.com/v1/sync" style="font-size: 10px; width: 100%;" />
+            </div>
+            <div>
+              <label for="cloud-sync-token" style="font-size: 10px; font-weight: bold; display: block; margin-bottom: 2px;">Bearer / Auth Token:</label>
+              <input type="password" id="cloud-sync-token" class="retro-input" placeholder="Optional Auth Token" style="font-size: 10px; width: 100%;" />
+            </div>
+          </div>
+          <div style="margin-bottom: 8px;">
+            <label for="cloud-sync-passphrase" style="font-size: 10px; font-weight: bold; display: block; margin-bottom: 2px;">Optional E2E Sync Passphrase (PBKDF2 + AES-GCM-256, never stored):</label>
+            <input type="password" id="cloud-sync-passphrase" class="retro-input" placeholder="Leave blank to keep standard JSON sync (local-first remains default)" style="font-size: 10px; width: 100%;" />
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button class="retro-btn" type="button" id="btn-cloud-push" style="font-size: 10px;">☁️ Push to Cloud</button>
+            <button class="retro-btn pink" type="button" id="btn-cloud-pull" style="font-size: 10px;">📥 Pull from Cloud</button>
+          </div>
+          <p id="cloud-sync-status-badge" style="font-size: 10px; margin: 8px 0 0 0;" hidden></p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+          <div style="border: 2px solid var(--line); padding: 14px; background: var(--paper-soft);">
+            <strong style="font-size: 12px; display: block; margin-bottom: 6px;">📥 Export Backup</strong>
+            <p style="font-size: 10px; color: var(--ink-soft); margin-bottom: 12px;">Download all pet profiles, biometrics, timeline events, and reminders as a portable JSON file.</p>
+            <button class="retro-btn pink" type="button" id="btn-export-backup">Download JSON Backup</button>
+          </div>
+
+          <div style="border: 2px solid var(--line); padding: 14px; background: var(--paper-soft);">
+            <strong style="font-size: 12px; display: block; margin-bottom: 6px;">📤 Restore / Merge Backup</strong>
+            <div style="margin-bottom: 8px;">
+              <label for="import-strategy-select" style="font-size: 10px; font-weight: 700; display: block; margin-bottom: 4px;">Conflict Resolution Mode:</label>
+              <select class="retro-select" id="import-strategy-select" style="font-size: 10px; padding: 4px;">
+                <option value="smart-merge">Smart Merge (Keep Newer / No Overwrite)</option>
+                <option value="replace">Full Replace (Overwrite Local)</option>
+                <option value="keep-local">Keep Local (Only Add Missing)</option>
+              </select>
+            </div>
+            <p style="font-size: 9.5px; color: var(--ink-soft); margin-bottom: 10px;">Automatic safety recovery snapshot is captured before any sync.</p>
+            <input type="file" id="import-file-input" accept="application/json" hidden />
+            <button class="retro-btn" type="button" id="btn-import-backup">Select Backup File</button>
+          </div>
+        </div>
+
+        <!-- Automatic Recovery Snapshot & Rollback Vault -->
+        <div style="border: 1.5px solid var(--line); background: var(--card); padding: 12px; margin-bottom: 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <strong style="font-size: 11px;">🛡️ Safety Snapshot & Rollback</strong>
+            <button class="retro-btn" type="button" id="btn-rollback-snapshot" style="font-size: 9.5px; padding: 4px 8px;" disabled>↩️ Rollback Snapshot</button>
+          </div>
+          <p id="cloud-snapshot-status" style="font-size: 10px; color: var(--ink-soft); margin: 0;">Checking recovery snapshot status...</p>
+        </div>
+
+        <!-- Self-Test Diagnostics -->
+        <div style="border: 1px dashed var(--line); padding: 10px; margin-bottom: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <small style="font-size: 10px; color: var(--ink-soft);">Verify multi-device merge logic:</small>
+            <button class="dash-action-btn" type="button" id="btn-run-conflict-diag" style="font-size: 9px; padding: 3px 6px;">🧪 Run Conflict Diagnostics</button>
+          </div>
+          <div id="conflict-diag-result" style="font-size: 10px; margin-top: 6px; padding: 6px; background: var(--paper-soft); line-height: 1.4;" hidden></div>
+        </div>
+
+        <div style="border-top: 1px dashed var(--line); padding-top: 10px;">
+          <small style="font-size: 10px; color: var(--ink-soft);">Status: <strong id="cloud-last-synced">Never synced</strong></small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shareable Vet Link Modal -->
+    <div class="paw-modal" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-modal-title" hidden>
+      <div class="modal-backdrop"></div>
+      <div class="modal-card" style="width: min(640px, 100%);">
+        <button class="modal-close" type="button" aria-label="Close" data-close-share-modal>×</button>
+        <div class="modal-header-row">
+          <h3 id="share-modal-title">Encrypted Veterinary Consultation Link</h3>
+          <span style="font-size: 10px; color: var(--pink-deep); font-weight: 700;">🐾 <span data-share-pet-label>Milo</span></span>
+        </div>
+
+        <p style="font-size: 12px; color: var(--ink-soft); line-height: 1.6; margin-bottom: 12px;">
+          Generate a zero-knowledge <strong>AES-GCM-256 encrypted</strong> consultation link. The encryption key resides exclusively inside the URL hash fragment and is never transmitted over HTTP. You can set expiration times and revoke links at any time.
+        </p>
+
+        <div class="form-group full-width" style="margin-bottom: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <label for="shareable-link-input" style="font-weight: bold; font-size: 11px;">🔒 Zero-Knowledge 256-bit Encrypted Consultation URL</label>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <label for="share-expiry-select" style="font-size: 10px; color: var(--ink-soft);">Expires In:</label>
+              <select id="share-expiry-select" class="retro-select" style="font-size: 10px; padding: 2px 4px;">
+                <option value="24">24 Hours</option>
+                <option value="72" selected>72 Hours (3 Days)</option>
+                <option value="168">7 Days</option>
+                <option value="720">30 Days</option>
+              </select>
+            </div>
+          </div>
+          <input class="retro-input" id="shareable-link-input" type="text" readonly style="font-size: 11px; background: var(--paper-soft); font-family: monospace;" />
+          <small id="share-expiry-note" style="font-size: 10px; color: var(--ink-soft); display: block; margin-top: 4px;"></small>
+        </div>
+
+        <!-- Active Shared Tokens & Revocation Table -->
+        <div style="margin-bottom: 16px; border: 1.5px solid var(--line); background: var(--paper-soft); padding: 10px;">
+          <strong style="font-size: 11px; display: block; margin-bottom: 6px;">Active Shared Consultation Links & Revocation</strong>
+          <div style="max-height: 130px; overflow-y: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+              <thead>
+                <tr style="border-bottom: 1px solid var(--line); font-size: 9.5px; color: var(--ink-soft);">
+                  <th style="padding: 4px;">Token ID</th>
+                  <th style="padding: 4px;">Created</th>
+                  <th style="padding: 4px;">Expires</th>
+                  <th style="padding: 4px; text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="active-tokens-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="modal-actions" style="justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+          <button class="retro-btn" type="button" data-close-share-modal>Close</button>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="retro-btn" type="button" data-download-report>▤ Export Vet PDF</button>
+            <button class="retro-btn pink" type="button" id="btn-copy-share-link">📋 Copy Encrypted Link</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Standalone Read-Only Shared Vet Report View Modal (Opens when loaded with #vet-report=...) -->
+    <div class="paw-modal" id="vet-view-modal" role="dialog" aria-modal="true" aria-labelledby="vet-view-title" hidden>
+      <div class="modal-backdrop"></div>
+      <div class="modal-card" style="width: min(820px, 100%);">
+        <button class="modal-close" type="button" aria-label="Close" data-close-vet-modal>×</button>
+        <div class="vet-view-header">
+          <div>
+            <div class="eyebrow tiny" style="margin-bottom: 4px;">CLINICAL CONSULTATION SUMMARY</div>
+            <h2 id="vet-view-name">MILO</h2>
+            <p id="vet-view-meta" style="margin: 4px 0 0; font-size: 11px; color: var(--ink-soft);"></p>
+          </div>
+          <small id="vet-view-date" style="font-size: 10px; color: var(--ink-soft);"></small>
+        </div>
+
+        <!-- Warning banner -->
+        <div style="background: color-mix(in srgb, #ff8a3d 14%, var(--card)); border: 1.5px solid var(--orange); padding: 8px 12px; font-size: 10.5px; margin-bottom: 14px;">
+          <strong>VETERINARY ADVICE DISCLAIMER:</strong> This observational wellness summary was prepared by the pet parent using PawHealth for clinical consultation. It does not replace professional veterinary diagnosis.
+        </div>
+
+        <div class="vet-metric-summary-row">
+          <div class="vet-summary-box">
+            <small>ILLNESS RISK</small>
+            <strong id="vet-view-risk">--</strong>
+          </div>
+          <div class="vet-summary-box">
+            <small>DISCOMFORT INDICATOR</small>
+            <strong id="vet-view-pain">--</strong>
+          </div>
+          <div class="vet-summary-box">
+            <small>ACTIVITY LEVEL</small>
+            <strong id="vet-view-act">--</strong>
+          </div>
+        </div>
+
+        <div class="vet-section-title">POSTURE & BIOMECHANICAL FINDINGS</div>
+        <p id="vet-view-posture" style="font-size: 11.5px; margin: 4px 0;"></p>
+
+        <div class="vet-section-title">WEIGHT TRAJECTORY</div>
+        <ul class="vet-bullet-list" id="vet-view-weights"></ul>
+
+        <div class="vet-section-title">APPETITE & NUTRITION OBSERVATIONS</div>
+        <ul class="vet-bullet-list" id="vet-view-appetite"></ul>
+
+        <div class="vet-section-title">ACTIVE MEDICATIONS</div>
+        <ul class="vet-bullet-list" id="vet-view-meds"></ul>
+
+        <div class="vet-section-title">VACCINATION SCHEDULE</div>
+        <ul class="vet-bullet-list" id="vet-view-vaccines"></ul>
+
+        <div class="vet-section-title">RECENT SYMPTOM / EVENT LOGS</div>
+        <ul class="vet-bullet-list" id="vet-view-symptoms"></ul>
+
+        <div class="modal-actions" style="margin-top: 20px;">
+          <button class="retro-btn" type="button" data-print-summary>🖨️ Print Clinical Summary</button>
+          <button class="retro-btn pink" type="button" data-close-vet-modal>Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Printable Full Clinical Summary (visible during window.print) -->
+    <div class="clinical-print-summary" id="print-summary" aria-hidden="true">
+      <div style="padding: 24px; border: 2px solid #333; margin: 20px auto; max-width: 800px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #333; padding-bottom: 12px; margin-bottom: 16px;">
+          <div>
+            <h1 style="margin: 0; font-size: 22px;">PAWHEALTH CLINICAL WELLNESS REPORT</h1>
+            <p style="margin: 4px 0 0; color: #555; font-size: 12px;">Prepared for Veterinary Clinical Consultation | <span id="print-date"></span></p>
+          </div>
+          <div style="text-align: right;">
+            <strong style="font-size: 14px;">PATIENT: <span id="print-pet-name"></span></strong>
+            <p style="margin: 2px 0 0; font-size: 11px; color: #666;" id="print-pet-sub"></p>
+          </div>
+        </div>
+
+        <div style="background: #fff3f0; border: 1.5px solid #d94b00; padding: 10px 14px; margin-bottom: 18px; font-size: 11px; color: #900;">
+          <strong>VETERINARY ADVICE DISCLAIMER:</strong> This document is generated from owner-recorded biometrics, computer vision posture observations, and home activity tracking. It does <strong>not</strong> constitute a veterinary medical diagnosis. Intended to assist the attending veterinarian.
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px;">
+          <div style="border: 1px solid #ccc; padding: 8px;">
+            <div style="font-size: 10px; color: #666;">ILLNESS RISK SCORE</div>
+            <div style="font-size: 18px; font-weight: bold;" id="print-risk"></div>
+          </div>
+          <div style="border: 1px solid #ccc; padding: 8px;">
+            <div style="font-size: 10px; color: #666;">DISCOMFORT INDICATOR</div>
+            <div style="font-size: 18px; font-weight: bold;" id="print-pain"></div>
+          </div>
+          <div style="border: 1px solid #ccc; padding: 8px;">
+            <div style="font-size: 10px; color: #666;">ACTIVITY LEVEL</div>
+            <div style="font-size: 18px; font-weight: bold;" id="print-activity"></div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 18px;">
+          <h3 style="font-size: 13px; border-bottom: 1px solid #ccc; padding-bottom: 4px; margin-bottom: 6px;">BIOMECHANICAL & POSTURE OBSERVATION</h3>
+          <p style="margin: 0; font-size: 12px;" id="print-posture"></p>
+          <ul style="margin: 6px 0 0; padding-left: 20px; font-size: 11px;" id="print-reasons"></ul>
+        </div>
+
+        <div style="margin-bottom: 18px;">
+          <h3 style="font-size: 13px; border-bottom: 1px solid #ccc; padding-bottom: 4px; margin-bottom: 6px;">ACTIVE MEDICATIONS & VACCINATIONS</h3>
+          <div id="print-meds" style="font-size: 11px;"></div>
+        </div>
+
+        <div style="margin-bottom: 24px;">
+          <h3 style="font-size: 13px; border-bottom: 1px solid #ccc; padding-bottom: 4px; margin-bottom: 6px;">RECENT SYMPTOM / EVENT LOGS</h3>
+          <div id="print-symptoms" style="font-size: 11px;"></div>
+        </div>
+
+        <div style="border-top: 1px dashed #666; padding-top: 16px; margin-top: 24px;">
+          <h4 style="font-size: 12px; margin: 0 0 40px;">ATTENDING VETERINARIAN EXAM NOTES & RECOMMENDATIONS:</h4>
+          <div style="display: flex; justify-content: space-between; font-size: 11px;">
+            <div>Signature: ____________________________________</div>
+            <div>Date: ________________________</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Emergency Vet & Triage Modal -->
+    <div class="paw-modal" id="emergency-modal" role="dialog" aria-modal="true" aria-labelledby="er-modal-title" hidden>
+      <div class="modal-backdrop"></div>
+      <div class="modal-card" style="width: min(760px, 100%);">
+        <button class="modal-close" type="button" aria-label="Close" data-close-emergency-modal>×</button>
+        <div class="modal-header-row" style="border-bottom: 2px solid #b91c1c; padding-bottom: 8px;">
+          <div>
+            <span style="display: inline-block; background: #b91c1c; color: #fff; font-size: 9px; font-weight: 700; padding: 2px 6px; margin-bottom: 4px;">🚨 CRITICAL VET EMERGENCY</span>
+            <h3 id="er-modal-title" style="margin: 0; color: #991b1b;">Emergency Triage & 24/7 Hospital Locator</h3>
+          </div>
+        </div>
+
+        <div class="er-warning-box" style="background: #fff5f5; border: 2px solid #e03131; padding: 12px; margin: 12px 0 16px;">
+          <strong style="color: #c92a2a; display: block; margin-bottom: 6px;">⚡ RAPID EMERGENCY ASSESSMENT (Seek Immediate Care If):</strong>
+          <ul style="margin: 0; padding-left: 18px; font-size: 11px; line-height: 1.6; color: #495057;">
+            <li><strong>Breathing:</strong> Rapid open-mouth gasping (especially cats), blue/purple tongue, choking, or heavy chest heaving.</li>
+            <li><strong>Cardiovascular:</strong> Pale white or grey gums, sudden collapse, cold paws, or severe weakness.</li>
+            <li><strong>Acute Abdomen:</strong> Swollen tight abdomen with unproductive retching (GDV / Bloat).</li>
+            <li><strong>Toxins:</strong> Ingestion of lilies (cats), chocolate, xylitol, antifreeze, human meds, or rodent poison.</li>
+            <li><strong>Urinary:</strong> Male cat straining in the litterbox without producing urine (fatal urethral block).</li>
+          </ul>
+        </div>
+
+        <!-- Emergency Hotlines & Locator Buttons -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;">
+          <button class="retro-btn emergency-btn-large" type="button" id="btn-find-er-vet">
+            <span style="font-size: 16px;">📍</span> Find Nearest 24/7 Emergency Vet Clinic
+          </button>
+          <a class="retro-btn call-poison-btn" href="tel:8884264435">
+            <span style="font-size: 16px;">📞</span> Call ASPCA Animal Poison (888-426-4435)
+          </a>
+        </div>
+
+        <!-- Emergency Patient Passport -->
+        <div class="er-passport-card" style="border: 2px solid var(--ink); background: var(--paper-soft); padding: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <strong style="font-size: 11px; text-transform: uppercase;">📋 Patient Emergency Intake Summary</strong>
+            <button class="dash-action-btn" type="button" data-print-summary style="font-size: 9px; padding: 2px 6px;">🖨️ Print for ER Vet</button>
+          </div>
+          <div id="er-passport-details">
+            <!-- Rendered dynamically via EmergencyManager -->
+          </div>
+        </div>
+
+        <div class="modal-actions" style="margin-top: 14px; justify-content: flex-end;">
+          <button class="retro-btn" type="button" data-close-emergency-modal>Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI-Assisted Symptom Guide & Triage Modal -->
+    <div class="paw-modal" id="symptom-checker-modal" role="dialog" aria-modal="true" aria-labelledby="symptom-modal-title" hidden>
+      <div class="modal-backdrop"></div>
+      <div class="modal-card" style="width: min(720px, 100%);">
+        <button class="modal-close" type="button" aria-label="Close" data-close-symptom-modal>×</button>
+        <div class="modal-header-row">
+          <div>
+            <span style="font-size: 9px; font-weight: 700; color: var(--pink-deep);">🩺 CLINICAL DECISION SUPPORT</span>
+            <h3 id="symptom-modal-title" style="margin: 2px 0 0;">AI Symptom Guide & Triage Guide (<span data-triage-pet-name>Milo</span>)</h3>
+          </div>
+        </div>
+
+        <div style="background: #fff8f0; border: 1.5px solid var(--orange); padding: 8px 12px; margin: 10px 0 14px; font-size: 10.5px; color: #9a3412;">
+          <strong>VETERINARY ADVICE DISCLAIMER:</strong> This observational triage guide helps owners assess symptom urgency and formulate questions for their vet. It does <strong>not</strong> substitute for veterinary diagnosis or treatment.
+        </div>
+
+        <form id="symptom-checker-form" style="margin-bottom: 14px;">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="symptom-cat-select">Symptom Area / Category</label>
+              <select class="retro-select" id="symptom-cat-select">
+                <option value="mobility">Mobility, Limping & Stiff Gait</option>
+                <option value="digestive">Digestive, Vomiting & Toxin Risk</option>
+                <option value="respiratory">Respiratory & Breathing</option>
+                <option value="urinary">Urinary & Straining</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="symptom-text-input">Describe what you are observing</label>
+              <textarea class="retro-textarea" id="symptom-text-input" placeholder="e.g. Limping on right rear leg after jumping off couch, reluctant to walk up stairs." required></textarea>
+            </div>
+          </div>
+
+          <div class="modal-actions" style="margin-top: 10px;">
+            <button class="retro-btn pink" type="submit">✦ Generate Triage Assessment</button>
+          </div>
+        </form>
+
+        <!-- Triage Results Card -->
+        <div id="symptom-triage-results" class="symptom-results-box" style="border: 2px solid var(--line); background: var(--card); padding: 14px;" hidden>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <strong style="font-size: 11px;">EVALUATED URGENCY:</strong>
+            <span id="triage-urgency-badge" class="triage-urgency-badge green">MONITOR</span>
+          </div>
+
+          <div style="margin-bottom: 12px;">
+            <strong style="font-size: 11px; display: block; margin-bottom: 4px;">Recommended Next Action:</strong>
+            <p id="triage-action-text" style="font-size: 11px; line-height: 1.5; margin: 0;"></p>
+          </div>
+
+          <div style="margin-bottom: 12px; background: #fff5f5; border: 1px solid #ffc9c9; padding: 8px 10px;">
+            <strong style="font-size: 10px; color: #c92a2a; display: block; margin-bottom: 4px;">⚠️ Red Flag Symptoms to Monitor:</strong>
+            <ul id="triage-red-flags" style="margin: 0; padding-left: 18px; font-size: 10.5px; line-height: 1.5;"></ul>
+          </div>
+
+          <div>
+            <strong style="font-size: 10px; display: block; margin-bottom: 4px;">📋 Questions to Ask Your Attending Veterinarian:</strong>
+            <ul id="triage-vet-questions" style="margin: 0; padding-left: 18px; font-size: 10.5px; line-height: 1.5;"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Growth Analytics Modal -->
+    <div class="paw-modal" id="growth-modal" role="dialog" aria-modal="true" aria-labelledby="growth-modal-title" hidden>
+      <div class="modal-backdrop"></div>
+      <div class="modal-card" style="width: min(840px, 100%);">
+        <button class="modal-close" type="button" aria-label="Close" data-close-growth-modal>×</button>
+        <div class="modal-header-row">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 20px;">📈</span>
+            <div>
+              <h3 id="growth-modal-title" style="margin: 0; font-size: 15px;">Growth & Weight Trajectory Analytics</h3>
+              <small style="font-size: 11px; color: var(--ink-soft);"><strong data-growth-pet-name>Milo</strong> · <span data-growth-pet-meta>Dog · Golden Retriever</span></small>
+            </div>
+          </div>
+          <span class="badge-pill badge-mild">BCS MONITOR</span>
+        </div>
+
+        <!-- Growth Summary KPI Cards -->
+        <div id="growth-summary-cards" class="growth-cards-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 16px 0;"></div>
+
+        <!-- Interactive SVG Growth Chart with Breed Reference Corridor -->
+        <div style="border: 2px solid var(--line); background: var(--card); padding: 14px; margin-bottom: 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+            <strong style="font-size: 11px;">Weight &amp; Growth Chart per Breed</strong>
+            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+              <label for="growth-breed-select" style="font-size: 10px; font-weight: 700;">Breed Curve:</label>
+              <select id="growth-breed-select" class="retro-select" style="font-size: 10px; padding: 3px 6px;"></select>
+              <div class="range-toggle" id="growth-mode-toggle">
+                <button type="button" class="active" data-growth-mode="history">Weigh-In Trend</button>
+                <button type="button" data-growth-mode="breed-curve">Breed Growth Curve</button>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 12px; font-size: 9.5px; color: var(--ink-soft); margin-bottom: 8px;">
+            <span style="display: flex; align-items: center; gap: 4px;"><i style="width: 10px; height: 10px; background: rgba(20, 184, 166, 0.25); display: inline-block; border: 1px dashed var(--teal);"></i> Breed Standard Corridor</span>
+            <span style="display: flex; align-items: center; gap: 4px;"><i style="width: 10px; height: 3px; background: var(--pink-deep); display: inline-block;"></i> Pet Weight / Position</span>
+          </div>
+          <div id="growth-chart-svg-container" style="min-height: 220px;"></div>
+        </div>
+
+        <!-- Quick Weigh-In Form -->
+        <form id="growth-quick-add-form" style="border: 1.5px solid var(--line); background: var(--paper-soft); padding: 12px; display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 10px; align-items: flex-end;">
+          <div>
+            <label for="growth-add-weight" style="font-size: 10px; font-weight: bold; display: block; margin-bottom: 4px;">Weigh-in (kg):</label>
+            <input type="number" id="growth-add-weight" step="0.1" class="retro-input" placeholder="e.g. 31.5" required style="font-size: 11px; width: 100%;" />
+          </div>
+          <div>
+            <label for="growth-add-bcs" style="font-size: 10px; font-weight: bold; display: block; margin-bottom: 4px;">Condition Score:</label>
+            <select id="growth-add-bcs" class="retro-select" style="font-size: 11px; width: 100%;">
+              <option value="3/9 (Underweight)">3/9 (Underweight)</option>
+              <option value="4/9 (Slightly Lean)">4/9 (Slightly Lean)</option>
+              <option value="5/9 (Ideal)" selected>5/9 (Ideal Rib Palpation)</option>
+              <option value="6/9 (Slightly Overweight)">6/9 (Slightly Overweight)</option>
+              <option value="7/9 (Heavy / Overweight)">7/9 (Heavy / Overweight)</option>
+            </select>
+          </div>
+          <div>
+            <label for="growth-add-notes" style="font-size: 10px; font-weight: bold; display: block; margin-bottom: 4px;">Notes / Diet Check:</label>
+            <input type="text" id="growth-add-notes" class="retro-input" placeholder="Post-walk weigh in" style="font-size: 11px; width: 100%;" />
+          </div>
+          <div>
+            <button class="retro-btn pink" type="submit" style="font-size: 11px; padding: 7px 12px;">+ Log Weight</button>
+          </div>
+        </form>
+
+        <div class="modal-actions" style="margin-top: 16px;">
+          <button class="retro-btn" type="button" data-close-growth-modal>Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline Event Detail Inspector Modal -->
+    <div class="paw-modal" id="timeline-detail-modal" role="dialog" aria-modal="true" aria-labelledby="td-title" hidden>
+      <div class="modal-backdrop"></div>
+      <div class="modal-card" style="width: min(540px, 100%);">
+        <button class="modal-close" type="button" aria-label="Close" data-close-timeline-modal>×</button>
+        <div class="modal-header-row">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span id="td-icon" style="font-size: 20px;">🐾</span>
+            <div>
+              <h3 id="td-title" style="margin: 0; font-size: 14px;">Clinical Event</h3>
+              <small id="td-date" style="font-size: 10px; color: var(--ink-soft);"></small>
+            </div>
+          </div>
+          <span id="td-badge" class="timeline-badge green">EVENT</span>
+        </div>
+
+        <div style="margin-top: 14px;">
+          <strong id="td-subtitle" style="display: block; font-size: 12px; margin-bottom: 8px; color: var(--pink-deep);"></strong>
+          <div id="td-details" style="font-size: 11.5px; line-height: 1.6; color: var(--ink); background: var(--paper-soft); padding: 12px; border: 1.5px solid var(--line);"></div>
+        </div>
+
+        <div class="modal-actions" style="margin-top: 16px;">
+          <button class="retro-btn" type="button" data-close-timeline-modal>Close</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-toast" role="status" aria-live="polite" hidden>
+      <span>✓</span><div><strong>Dashboard updated</strong><small>Fresh AI observations are now live.</small></div>
+    </div>
+
+    <!-- Vet Visit Prep Checklist Modal -->
+    <div class="paw-modal" id="vet-prep-modal" role="dialog" aria-modal="true" aria-labelledby="vet-prep-title" hidden>
+      <div class="modal-backdrop"></div>
+      <div class="modal-card" style="width: min(680px, 100%);">
+        <button class="modal-close" type="button" aria-label="Close" data-close-vet-prep>×</button>
+        <div class="modal-header-row">
+          <h3 id="vet-prep-title">🩺 Vet Visit Prep Checklist</h3>
+          <span style="font-size: 10px; color: var(--pink-deep); font-weight: 700;">🐾 <span data-vet-prep-pet-name>Milo</span></span>
+        </div>
+        <p style="font-size: 11px; color: var(--ink-soft); margin: 4px 0 12px;">
+          Auto-generated from upcoming vaccines, recent symptoms, active medications, and breed watchpoints.
+        </p>
+        <div id="vet-prep-list" style="display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; margin-bottom: 14px;"></div>
+        <div class="modal-actions" style="justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+          <button class="retro-btn" type="button" data-close-vet-prep>Close</button>
+          <div style="display: flex; gap: 8px;">
+            <button class="retro-btn" type="button" id="btn-copy-vet-prep">📋 Copy Checklist</button>
+            <button class="retro-btn pink" type="button" data-print-summary>🖨️ Print</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Photo Timeline Side-by-Side Comparison Modal -->
+    <div class="paw-modal" id="photo-compare-modal" role="dialog" aria-modal="true" aria-labelledby="photo-compare-title" hidden>
+      <div class="modal-backdrop"></div>
+      <div class="modal-card" style="width: min(780px, 100%);">
+        <button class="modal-close" type="button" aria-label="Close" data-close-photo-compare>×</button>
+        <div class="modal-header-row">
+          <h3 id="photo-compare-title">🖼️ Photo Timeline &amp; Side-by-Side Comparison</h3>
+          <span style="font-size: 10px; color: var(--pink-deep); font-weight: 700;">🐾 <span data-photo-compare-pet>Milo</span></span>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+          <small style="font-size: 10.5px; color: var(--ink-soft);">Snapshots are saved when you run a Vision Check, or you can add one directly.</small>
+          <label class="retro-btn" style="font-size: 10px; padding: 5px 10px; cursor: pointer;">
+            + Add Photo Snapshot
+            <input type="file" id="photo-timeline-upload" accept="image/*" hidden />
+          </label>
+        </div>
+        <div id="photo-compare-selectors" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+          <div>
+            <label for="photo-select-left" style="font-size: 10px; font-weight: 700; display: block; margin-bottom: 4px;">Earlier / Left Photo</label>
+            <select id="photo-select-left" class="retro-select" style="width: 100%; font-size: 10.5px;"></select>
+          </div>
+          <div>
+            <label for="photo-select-right" style="font-size: 10px; font-weight: 700; display: block; margin-bottom: 4px;">Latest / Right Photo</label>
+            <select id="photo-select-right" class="retro-select" style="width: 100%; font-size: 10.5px;"></select>
+          </div>
+        </div>
+        <div id="photo-compare-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;"></div>
+        <div class="modal-actions" style="margin-top: 14px;">
+          <button class="retro-btn" type="button" data-close-photo-compare>Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Multi-Pet Household & Role-Based Family Sharing Modal -->
+    <div class="paw-modal" id="household-modal" role="dialog" aria-modal="true" aria-labelledby="household-title" hidden>
+      <div class="modal-backdrop"></div>
+      <div class="modal-card" style="width: min(760px, 100%);">
+        <button class="modal-close" type="button" aria-label="Close" data-close-household>×</button>
+        <div class="modal-header-row">
+          <h3 id="household-title">🏠 Multi-Pet Household &amp; Family Sharing</h3>
+          <span style="font-size: 10px; color: var(--pink-deep); font-weight: 700;" data-role-badge>Primary Owner · Owner</span>
+        </div>
+        <p data-household-role-summary style="font-size: 11px; color: var(--ink-soft); margin: 4px 0 12px;"></p>
+
+        <h4 style="font-size: 11px; margin: 0 0 8px;">🐾 Household Pets</h4>
+        <div id="household-pets-roster" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 14px;"></div>
+
+        <h4 style="font-size: 11px; margin: 0 0 8px;">👥 Family Members &amp; Roles</h4>
+        <div id="household-members-list" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;"></div>
+
+        <form id="household-add-member-form" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px;">
+          <input id="household-member-name" class="retro-input" type="text" placeholder="Family member name (e.g. Alex)" required style="flex: 1; min-width: 160px;" />
+          <select id="household-member-role" class="retro-select">
+            <option value="Caregiver">Caregiver (Log &amp; Scan)</option>
+            <option value="Read-Only">Read-Only (View Only)</option>
+            <option value="Owner">Owner (Full Access)</option>
+          </select>
+          <button type="submit" class="retro-btn pink">+ Add Member</button>
+        </form>
+
+        <textarea id="household-invite-output" class="retro-input" rows="2" readonly hidden style="width: 100%; font-size: 10px; margin-bottom: 10px;" aria-label="Family invite link"></textarea>
+
+        <div class="modal-actions">
+          <button class="retro-btn" type="button" data-close-household>Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
