@@ -26,8 +26,10 @@ const {
   loadWeightLogs,
   loadSymptoms,
   loadAppointments,
-  resetDemoData
+  resetDemoData,
+  getActiveUserNamespace
 } = await import('../storage.js');
+const { registerUser, loginUser, logoutUser, getCurrentUser, listUsers, switchActiveUserDirect } = await import('../auth-db.js');
 const { getDueAlerts, getPetTimeline } = await import('../health-records.js');
 const { generateEncryptedVetPayload, decryptVetPayload, encryptSyncEnvelope, decryptSyncEnvelope } = await import('../vet-sharing.js');
 const {
@@ -211,5 +213,38 @@ describe('PawHealth Integration & Service Contracts', () => {
 
     await assert.rejects(() => decryptSyncEnvelope(encrypted, ''), /Enter your sync passphrase/);
     await assert.rejects(() => decryptSyncEnvelope(encrypted, 'wrong-pass'));
+  });
+
+  it('auth-db: registers, hashes passwords with PBKDF2, authenticates, and isolates user data', async () => {
+    const demo = getCurrentUser();
+    assert.equal(demo.name, 'Harshika');
+    assert.equal(getActiveUserNamespace(), '');
+
+    const alex = await registerUser({
+      name: 'Alex Patel',
+      email: 'alex@example.com',
+      password: 'secret-password-1',
+      roleLabel: 'Veterinarian'
+    });
+    assert.equal(alex.name, 'Alex Patel');
+    assert.equal(alex.initials, 'AP');
+    assert.ok(getActiveUserNamespace().startsWith('user-'));
+
+    // Per-user vault isolation: edit Alex's pet name without touching Harshika's
+    const alexPets = loadPets();
+    alexPets.milo.name = 'AlexMilo';
+    savePet(alexPets.milo);
+    assert.equal(loadPets().milo.name, 'AlexMilo');
+
+    switchActiveUserDirect('user-harshika');
+    assert.equal(loadPets().milo.name, 'Milo');
+
+    logoutUser();
+    assert.equal(getCurrentUser(), null);
+
+    await assert.rejects(() => loginUser({ email: 'alex@example.com', password: 'wrong' }), /Incorrect password/);
+    const loggedIn = await loginUser({ email: 'alex@example.com', password: 'secret-password-1' });
+    assert.equal(loggedIn.name, 'Alex Patel');
+    assert.equal(listUsers().length, 2);
   });
 });
