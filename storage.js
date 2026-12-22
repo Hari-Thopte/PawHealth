@@ -1,4 +1,28 @@
 // LocalStorage data management for PawHealth
+const SESSION_USER_KEY = 'pawhealth-active-user-id';
+
+export function getActiveUserNamespace() {
+  try {
+    const uid = localStorage.getItem(SESSION_USER_KEY);
+    return uid && uid !== 'user-harshika' && uid !== '__signed_out__' ? `${uid}:` : '';
+  } catch {
+    return '';
+  }
+}
+
+export function setActiveUserNamespace(userId) {
+  try {
+    localStorage.setItem(SESSION_USER_KEY, userId || 'user-harshika');
+  } catch {
+    // ignore
+  }
+}
+
+function nsKey(baseKey) {
+  const ns = getActiveUserNamespace();
+  return ns ? `${ns}${baseKey}` : baseKey;
+}
+
 const PETS_KEY = 'pawhealth-pets-v2';
 const ACTIVE_PET_KEY = 'pawhealth-active-pet';
 const SYMPTOMS_KEY = 'pawhealth-symptom-logs';
@@ -323,7 +347,7 @@ const DEFAULT_APPOINTMENTS = [
 // Storage helper functions
 export function loadPets() {
   try {
-    const raw = localStorage.getItem(PETS_KEY);
+    const raw = localStorage.getItem(nsKey(PETS_KEY));
     if (!raw) {
       const cloned = structuredClone(DEFAULT_PETS);
       savePets(cloned);
@@ -339,7 +363,7 @@ export function loadPets() {
 
 export function savePets(pets) {
   try {
-    localStorage.setItem(PETS_KEY, JSON.stringify(pets));
+    localStorage.setItem(nsKey(PETS_KEY), JSON.stringify(pets));
   } catch (e) {
     console.error('Error saving pets to localStorage', e);
   }
@@ -363,7 +387,7 @@ export function deletePet(petId) {
 }
 
 export function getActivePetId() {
-  const active = localStorage.getItem(ACTIVE_PET_KEY);
+  const active = localStorage.getItem(nsKey(ACTIVE_PET_KEY));
   const pets = loadPets();
   if (active && pets[active]) return active;
   const firstId = Object.keys(pets)[0] || 'milo';
@@ -372,13 +396,13 @@ export function getActivePetId() {
 }
 
 export function setActivePetId(petId) {
-  localStorage.setItem(ACTIVE_PET_KEY, petId);
+  localStorage.setItem(nsKey(ACTIVE_PET_KEY), petId);
 }
 
 // Symptom Logs
 export function loadSymptoms(petId = null) {
   try {
-    const raw = localStorage.getItem(SYMPTOMS_KEY);
+    const raw = localStorage.getItem(nsKey(SYMPTOMS_KEY));
     const list = raw ? JSON.parse(raw) : DEFAULT_SYMPTOMS;
     if (!petId) return list;
     return list.filter((s) => s.petId === petId);
@@ -394,19 +418,19 @@ export function addSymptom(symptom) {
     ...symptom
   };
   list.unshift(entry);
-  localStorage.setItem(SYMPTOMS_KEY, JSON.stringify(list));
+  localStorage.setItem(nsKey(SYMPTOMS_KEY), JSON.stringify(list));
   return entry;
 }
 
 export function deleteSymptom(id) {
   const list = loadSymptoms().filter((s) => s.id !== id);
-  localStorage.setItem(SYMPTOMS_KEY, JSON.stringify(list));
+  localStorage.setItem(nsKey(SYMPTOMS_KEY), JSON.stringify(list));
 }
 
 // Vet Visits
 export function loadVetVisits(petId = null) {
   try {
-    const raw = localStorage.getItem(VET_VISITS_KEY);
+    const raw = localStorage.getItem(nsKey(VET_VISITS_KEY));
     const list = raw ? JSON.parse(raw) : DEFAULT_VET_VISITS;
     if (!petId) return list;
     return list.filter((v) => v.petId === petId);
@@ -422,19 +446,19 @@ export function addVetVisit(visit) {
     ...visit
   };
   list.unshift(entry);
-  localStorage.setItem(VET_VISITS_KEY, JSON.stringify(list));
+  localStorage.setItem(nsKey(VET_VISITS_KEY), JSON.stringify(list));
   return entry;
 }
 
 export function deleteVetVisit(id) {
   const list = loadVetVisits().filter((v) => v.id !== id);
-  localStorage.setItem(VET_VISITS_KEY, JSON.stringify(list));
+  localStorage.setItem(nsKey(VET_VISITS_KEY), JSON.stringify(list));
 }
 
 // Weight Logs
 export function loadWeightLogs(petId = null) {
   try {
-    const raw = localStorage.getItem(WEIGHT_LOGS_KEY);
+    const raw = localStorage.getItem(nsKey(WEIGHT_LOGS_KEY));
     const list = raw ? JSON.parse(raw) : DEFAULT_WEIGHT_LOGS;
     if (!petId) return list;
     return list.filter((w) => w.petId === petId);
@@ -450,7 +474,7 @@ export function addWeightLog(weightEntry) {
     ...weightEntry
   };
   list.unshift(entry);
-  localStorage.setItem(WEIGHT_LOGS_KEY, JSON.stringify(list));
+  localStorage.setItem(nsKey(WEIGHT_LOGS_KEY), JSON.stringify(list));
 
   // Update pet's current weight attribute
   const pets = loadPets();
@@ -463,13 +487,13 @@ export function addWeightLog(weightEntry) {
 
 export function deleteWeightLog(id) {
   const list = loadWeightLogs().filter((w) => w.id !== id);
-  localStorage.setItem(WEIGHT_LOGS_KEY, JSON.stringify(list));
+  localStorage.setItem(nsKey(WEIGHT_LOGS_KEY), JSON.stringify(list));
 }
 
 // Appetite Logs
 export function loadAppetiteLogs(petId = null) {
   try {
-    const raw = localStorage.getItem(APPETITE_LOGS_KEY);
+    const raw = localStorage.getItem(nsKey(APPETITE_LOGS_KEY));
     const list = raw ? JSON.parse(raw) : DEFAULT_APPETITE_LOGS;
     if (!petId) return list;
     return list.filter((a) => a.petId === petId);
@@ -485,19 +509,19 @@ export function addAppetiteLog(appetiteEntry) {
     ...appetiteEntry
   };
   list.unshift(entry);
-  localStorage.setItem(APPETITE_LOGS_KEY, JSON.stringify(list));
+  localStorage.setItem(nsKey(APPETITE_LOGS_KEY), JSON.stringify(list));
   return entry;
 }
 
 export function deleteAppetiteLog(id) {
   const list = loadAppetiteLogs().filter((a) => a.id !== id);
-  localStorage.setItem(APPETITE_LOGS_KEY, JSON.stringify(list));
+  localStorage.setItem(nsKey(APPETITE_LOGS_KEY), JSON.stringify(list));
 }
 
 // Reminders & Preventive Care
 export function loadReminders(petId = null) {
   try {
-    const raw = localStorage.getItem(REMINDERS_KEY);
+    const raw = localStorage.getItem(nsKey(REMINDERS_KEY));
     const data = raw ? JSON.parse(raw) : DEFAULT_REMINDERS;
     if (!data.deworming) data.deworming = DEFAULT_REMINDERS.deworming || [];
     if (!petId) return data;
@@ -512,7 +536,7 @@ export function loadReminders(petId = null) {
 }
 
 export function saveAllReminders(data) {
-  localStorage.setItem(REMINDERS_KEY, JSON.stringify(data));
+  localStorage.setItem(nsKey(REMINDERS_KEY), JSON.stringify(data));
 }
 
 export function addMedication(med) {
@@ -585,7 +609,7 @@ export function deleteDeworming(id) {
 // Vet Appointments & Calendar Integration
 export function loadAppointments(petId = null) {
   try {
-    const raw = localStorage.getItem(APPOINTMENTS_KEY);
+    const raw = localStorage.getItem(nsKey(APPOINTMENTS_KEY));
     const list = raw ? JSON.parse(raw) : DEFAULT_APPOINTMENTS;
     if (!petId) return list;
     return list.filter((a) => a.petId === petId);
@@ -602,7 +626,7 @@ export function addAppointment(apt) {
     ...apt
   };
   list.unshift(entry);
-  localStorage.setItem(APPOINTMENTS_KEY, JSON.stringify(list));
+  localStorage.setItem(nsKey(APPOINTMENTS_KEY), JSON.stringify(list));
   return entry;
 }
 
@@ -611,7 +635,7 @@ export function updateAppointment(id, updates) {
   const idx = list.findIndex((a) => a.id === id);
   if (idx !== -1) {
     list[idx] = { ...list[idx], ...updates };
-    localStorage.setItem(APPOINTMENTS_KEY, JSON.stringify(list));
+    localStorage.setItem(nsKey(APPOINTMENTS_KEY), JSON.stringify(list));
     return list[idx];
   }
   return null;
@@ -619,7 +643,7 @@ export function updateAppointment(id, updates) {
 
 export function deleteAppointment(id) {
   const list = loadAppointments().filter((a) => a.id !== id);
-  localStorage.setItem(APPOINTMENTS_KEY, JSON.stringify(list));
+  localStorage.setItem(nsKey(APPOINTMENTS_KEY), JSON.stringify(list));
 }
 
 // Escape HTML special characters before interpolating untrusted strings into HTML/SVG templates
@@ -1058,7 +1082,7 @@ const PHOTO_TIMELINE_KEY = 'pawhealth-photo-timeline';
 
 export function loadPhotoTimeline(petId = null) {
   try {
-    const raw = localStorage.getItem(PHOTO_TIMELINE_KEY);
+    const raw = localStorage.getItem(nsKey(PHOTO_TIMELINE_KEY));
     const list = raw ? JSON.parse(raw) : [];
     return petId ? list.filter((p) => p.petId === petId) : list;
   } catch {
@@ -1079,13 +1103,13 @@ export function addPhotoSnapshot(entry) {
     counts[item.petId] = (counts[item.petId] || 0) + 1;
     return counts[item.petId] <= 12;
   });
-  localStorage.setItem(PHOTO_TIMELINE_KEY, JSON.stringify(trimmed));
+  localStorage.setItem(nsKey(PHOTO_TIMELINE_KEY), JSON.stringify(trimmed));
   return trimmed;
 }
 
 export function deletePhotoSnapshot(id) {
   const list = loadPhotoTimeline().filter((p) => p.id !== id);
-  localStorage.setItem(PHOTO_TIMELINE_KEY, JSON.stringify(list));
+  localStorage.setItem(nsKey(PHOTO_TIMELINE_KEY), JSON.stringify(list));
 }
 
 // Clear all PawHealth demo/user state and restore clean factory seed data
@@ -1104,7 +1128,7 @@ export function resetDemoData() {
     'pawhealth-shared-tokens',
     'pawhealth-notified-date'
   ];
-  keysToReset.forEach((k) => localStorage.removeItem(k));
+  keysToReset.forEach((k) => localStorage.removeItem(nsKey(k)));
   const pets = loadPets();
   setActivePetId('milo');
   return pets;
