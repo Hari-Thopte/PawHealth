@@ -134,6 +134,7 @@ if (process.argv[1] && process.argv[1].endsWith('pack-zip.js')) {
     'vet-prep.js',
     'photo-timeline.js',
     'household.js',
+    'auth-db.js',
     'vite.config.js',
     'package.json',
     'package-lock.json',
