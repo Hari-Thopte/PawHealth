@@ -230,7 +230,6 @@ describe('PawHealth Integration & Service Contracts', () => {
     assert.equal(alex.initials, 'AP');
     assert.ok(getActiveUserNamespace().startsWith('user-'));
 
-    // Per-user vault isolation: edit Alex's pet name without touching Harshika's
     const alexPets = loadPets();
     alexPets.milo.name = 'AlexMilo';
     savePet(alexPets.milo);
