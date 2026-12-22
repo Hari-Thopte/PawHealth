@@ -23,6 +23,7 @@ import { GrowthAnalyticsManager } from './growth-analytics.js';
 import { VetPrepManager } from './vet-prep.js';
 import { PhotoTimelineManager } from './photo-timeline.js';
 import { HouseholdManager, resetHousehold } from './household.js';
+import { AccountManager } from './auth-db.js';
 
 // DOM Elements
 const root = document.documentElement;
@@ -403,6 +404,13 @@ const householdManager = new HouseholdManager(
     renderDashboard(false);
   }
 );
+const accountManager = new AccountManager(showToast, () => {
+  pets = loadPets();
+  state.activePet = getActivePetId();
+  petManager.renderPetTabs();
+  renderDashboard(true);
+  renderTimestamp();
+});
 
 // Range toggle (7D vs 24H)
 document.querySelectorAll('.range-toggle button').forEach((button) => {
@@ -527,14 +535,47 @@ function initializeMotion() {
   revealItems.forEach((item) => observer.observe(item));
 }
 
-// Initial Boot
+// Initial Boot & 2-Page Navigation (Page 1: Landing Hero + How it Works, Page 2: Accounts + Dashboard)
+const pageLanding = document.querySelector('#page-landing');
+const pageApp = document.querySelector('#page-app');
+
+function showLandingPage() {
+  if (pageLanding) pageLanding.hidden = false;
+  if (pageApp) pageApp.hidden = true;
+}
+
+function showAppPage(openAccountGate = false) {
+  if (pageLanding) pageLanding.hidden = true;
+  if (pageApp) pageApp.hidden = false;
+  if (openAccountGate) {
+    accountManager.openModal();
+  }
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+document.querySelectorAll('[data-enter-app]').forEach((el) => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    showAppPage(true);
+  });
+});
+
+document.querySelectorAll('[data-enter-landing]').forEach((el) => {
+  el.addEventListener('click', () => {
+    showLandingPage();
+  });
+});
+
 petManager.renderPetTabs();
 renderDashboard(false);
 renderTimestamp();
 window.requestAnimationFrame(initializeMotion);
 
-// Optional modal deep-link support (#modal=calendar | #modal=growth | #modal=symptoms)
+// Optional modal deep-link support (#dashboard | #modal=calendar | #modal=growth | #modal=symptoms)
 const modalHash = window.location.hash;
+if (modalHash === '#dashboard' || modalHash === '#baseline' || modalHash.startsWith('#modal=')) {
+  showAppPage(false);
+}
 if (modalHash === '#modal=calendar') remindersManager.openRemindersModal('calendar');
 else if (modalHash === '#modal=growth') growthAnalyticsManager.openGrowthModal();
 else if (modalHash === '#modal=symptoms') logsManager.openLogsModal('symptoms');
