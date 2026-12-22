@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <!-- White pixel outline matching the header brand mark -->
+  <path fill="#ffffff" d="M6 3h5v2h10V3h5v5h3v13h-3v8H6v-8H3V8h3V3z"/>
+  <!-- Pink pixel pet silhouette -->
+  <path fill="#ff4f86" d="M7 4h4v3h10V4h4v5h3v11h-3v8H7v-8H4V9h3V4z"/>
+  <!-- Centered white pixel heart -->
+  <path fill="#ffffff" d="M11 12h3v1h1v1h2v-1h1v-1h3v4h-1v2h-2v2h-2v1h-2v-1h-2v-2h-2v-2h-1v-4z"/>
+</svg>
