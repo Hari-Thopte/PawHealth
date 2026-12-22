@@ -158,6 +158,21 @@ async function runE2E() {
     await cdp.send('Page.navigate', { url: BASE_URL });
     await sleep(1200);
 
+    // 0. Verify Page 1 (Landing: Hero + How it Works) is visible and Page 2 (#page-app) is hidden, then enter Page 2
+    const landingVisible = await cdp.eval(`!document.querySelector('#page-landing')?.hidden`);
+    const appInitiallyHidden = await cdp.eval(`Boolean(document.querySelector('#page-app')?.hidden)`);
+    assert.equal(landingVisible, true, 'Page 1 (#page-landing) should be visible on initial load');
+    assert.equal(appInitiallyHidden, true, 'Page 2 (#page-app) should be hidden on initial load');
+
+    await cdp.eval(`document.querySelector('[data-enter-app]')?.click()`);
+    await sleep(400);
+    const appVisible = await cdp.eval(`!document.querySelector('#page-app')?.hidden`);
+    const accountGateOpened = await cdp.eval(`!document.querySelector('#account-modal')?.hidden`);
+    assert.equal(appVisible, true, 'Page 2 (#page-app) should become visible after clicking Open app');
+    assert.equal(accountGateOpened, true, 'Accounts & Sign-In screen should open on Page 2');
+    await cdp.eval(`document.querySelector('[data-close-account]')?.click()`);
+    await sleep(250);
+
     // 1. Verify initial dashboard loaded Milo cleanly
     const initialPet = await cdp.eval(`document.querySelector('[data-pet-tabs-container] .pet-tab.active')?.textContent?.trim()`);
     assert.ok(initialPet && initialPet.includes('Milo'), `Expected active pet Milo, got: ${initialPet}`);
@@ -243,7 +258,34 @@ async function runE2E() {
     await cdp.eval(`document.querySelector('[data-close-household]')?.click()`);
     await sleep(200);
 
-    // 7. Test Reset Demo button (override confirm to return true)
+    // 7. Click the 3-dots sidebar user profile button & test multi-user account creation + switch
+    await cdp.eval(`document.querySelector('.user-row')?.click()`);
+    await sleep(300);
+    const accountVisible = await cdp.eval(`!document.querySelector('#account-modal')?.hidden`);
+    assert.equal(accountVisible, true, '3-dots user-row button should open #account-modal');
+    await cdp.eval(`document.querySelector('[data-account-tab="signup"]')?.click()`);
+    await sleep(150);
+    await cdp.eval(`(() => {
+      document.querySelector('#signup-name').value = 'Alex Patel';
+      document.querySelector('#signup-email').value = 'alex@example.com';
+      document.querySelector('#signup-password').value = 'secret123';
+      document.querySelector('#account-signup-form')?.dispatchEvent(new Event('submit', { cancelable: true }));
+    })()`);
+    await sleep(400);
+    const greetingText = await cdp.eval(`document.querySelector('[data-user-greeting]')?.textContent?.trim()`);
+    assert.ok(greetingText && greetingText.includes('Alex Patel'), `Expected greeting for Alex Patel, got: ${greetingText}`);
+    // Switch back to Harshika
+    await cdp.eval(`document.querySelector('.user-row')?.click()`);
+    await sleep(250);
+    await cdp.eval(`(() => {
+      const btn = [...document.querySelectorAll('#account-users-list button')].find((b) => b.textContent.trim() === 'Switch');
+      btn?.click();
+    })()`);
+    await sleep(250);
+    await cdp.eval(`document.querySelector('[data-close-account]')?.click()`);
+    await sleep(200);
+
+    // 8. Test Reset Demo button (override confirm to return true)
     await cdp.eval(`
       localStorage.setItem('pawhealth-photo-timeline', JSON.stringify([{ id: 'p1', petId: 'milo' }]));
       window.confirm = () => true;
