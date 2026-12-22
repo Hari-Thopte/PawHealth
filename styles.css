@@ -648,6 +648,8 @@ h1, h2, h3, h4, p { margin-top: 0; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+  padding-right: 44px;
   margin-bottom: 20px;
   border-bottom: 2px dashed var(--line);
   padding-bottom: 12px;
@@ -656,6 +658,8 @@ h1, h2, h3, h4, p { margin-top: 0; }
   margin: 0;
   font-family: "Press Start 2P", monospace;
   font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
   color: var(--ink);
 }
 .modal-tabs {
@@ -2044,6 +2048,170 @@ h1, h2, h3, h4, p { margin-top: 0; }
   border: 2px solid currentColor;
 }
 
+/* Playful Pixel Pets Login Playground */
+.auth-backdrop {
+  background:
+    radial-gradient(circle at 20% 25%, rgba(255, 79, 134, 0.22), transparent 36%),
+    radial-gradient(circle at 80% 75%, rgba(255, 169, 64, 0.18), transparent 38%),
+    linear-gradient(180deg, rgba(20, 12, 28, 0.94), rgba(14, 9, 20, 0.97));
+  backdrop-filter: blur(8px);
+}
+.auth-pixel-playground {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.pixel-walker {
+  position: absolute;
+  width: 66px;
+  height: 66px;
+  filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.35));
+}
+.pixel-walker svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pixel-walker.lane-1 { top: 10%; left: -80px; animation: roamRight 17s linear infinite, waddleStep 0.55s steps(2) infinite; }
+.pixel-walker.lane-2 { top: 22%; right: -80px; animation: roamLeft 20s linear infinite, waddleStep 0.6s steps(2) infinite; animation-delay: -5s; }
+.pixel-walker.lane-3 { bottom: 16%; left: -80px; animation: roamRight 14s linear infinite, bunnyHop 0.7s steps(4) infinite; animation-delay: -2s; }
+.pixel-walker.lane-4 { bottom: 9%; right: -80px; animation: roamLeft 16s linear infinite, bunnyHop 0.65s steps(4) infinite; animation-delay: -8s; }
+.pixel-walker.lane-5 { top: 58%; left: -80px; animation: roamRight 22s linear infinite, waddleStep 0.58s steps(2) infinite; animation-delay: -11s; }
+.pixel-walker.lane-6 { top: 44%; right: -80px; animation: roamLeft 19s linear infinite, waddleStep 0.52s steps(2) infinite; animation-delay: -3s; }
+
+.pixel-float-bit {
+  position: absolute;
+  font-family: "Press Start 2P", monospace;
+  font-size: 16px;
+  color: var(--pink);
+  opacity: 0.75;
+  animation: floatBit 4.5s steps(8) infinite;
+}
+.pixel-float-bit.b1 { top: 16%; left: 12%; }
+.pixel-float-bit.b2 { top: 26%; right: 14%; color: var(--orange); animation-delay: -1.2s; }
+.pixel-float-bit.b3 { bottom: 22%; left: 16%; color: #47d996; animation-delay: -2.4s; }
+.pixel-float-bit.b4 { bottom: 18%; right: 15%; animation-delay: -0.7s; }
+.pixel-float-bit.b5 { top: 72%; left: 8%; color: var(--orange); animation-delay: -3.1s; }
+.pixel-float-bit.b6 { top: 12%; right: 28%; color: #fff; animation-delay: -1.9s; }
+
+@keyframes roamRight {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(100vw + 160px)); }
+}
+@keyframes roamLeft {
+  0% { transform: translateX(0) scaleX(-1); }
+  100% { transform: translateX(calc(-100vw - 160px)) scaleX(-1); }
+}
+@keyframes waddleStep {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: -6px; }
+}
+@keyframes bunnyHop {
+  0%, 100% { margin-top: 0; }
+  45% { margin-top: -18px; }
+}
+@keyframes floatBit {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.55; }
+  50% { transform: translateY(-14px) scale(1.15); opacity: 0.95; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pixel-walker, .pixel-float-bit { animation: none; }
+  .pixel-walker.lane-1 { left: 8%; }
+  .pixel-walker.lane-2 { right: 8%; }
+  .pixel-walker.lane-3 { left: 12%; }
+  .pixel-walker.lane-4 { right: 12%; }
+  .pixel-walker.lane-5, .pixel-walker.lane-6 { display: none; }
+}
+
+/* Dashboard Side Margins: Playful Cat & Bunny (left) + Dog & Bird (right) */
+.dashboard-section { position: relative; }
+.dashboard-window { position: relative; z-index: 2; }
+.dash-side-playground {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.dash-side-lane {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: max(84px, calc(50vw - 605px));
+}
+.dash-side-left { left: 8px; }
+.dash-side-right { right: 8px; }
+.side-pet {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(0 5px 0 rgba(0, 0, 0, 0.35));
+}
+.side-pet svg { width: 100%; height: 100%; display: block; }
+
+.side-cat {
+  top: 26%;
+  left: 18%;
+  animation: sideFloatPatrol 7s steps(12) infinite, waddleStep 0.6s steps(2) infinite;
+}
+.side-bunny {
+  top: 62%;
+  left: 22%;
+  animation: sideHopPatrol 5.5s steps(10) infinite, bunnyHop 0.7s steps(4) infinite;
+}
+.side-bird {
+  top: 22%;
+  right: 20%;
+  animation: sideBirdFly 6.5s steps(12) infinite;
+}
+.side-dog {
+  top: 60%;
+  right: 18%;
+  animation: sideFloatPatrolRev 7.5s steps(12) infinite, waddleStep 0.55s steps(2) infinite;
+}
+.side-spark {
+  position: absolute;
+  font-family: "Press Start 2P", monospace;
+  font-size: 14px;
+  color: var(--pink);
+  animation: floatBit 4s steps(8) infinite;
+}
+.side-spark.s1 { top: 44%; left: 36%; }
+.side-spark.s2 { top: 78%; left: 28%; color: var(--orange); animation-delay: -1.6s; }
+.side-spark.s3 { top: 42%; right: 34%; color: var(--orange); animation-delay: -0.9s; }
+.side-spark.s4 { top: 78%; right: 28%; color: #47d996; animation-delay: -2.2s; }
+
+@keyframes sideFloatPatrol {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(18px, -22px); }
+  50% { transform: translate(-8px, -42px) scaleX(-1); }
+  75% { transform: translate(12px, -18px) scaleX(-1); }
+}
+@keyframes sideFloatPatrolRev {
+  0%, 100% { transform: translate(0, 0) scaleX(-1); }
+  25% { transform: translate(-18px, -20px) scaleX(-1); }
+  50% { transform: translate(8px, -38px); }
+  75% { transform: translate(-14px, -14px); }
+}
+@keyframes sideHopPatrol {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(26px) scaleX(-1); }
+}
+@keyframes sideBirdFly {
+  0%, 100% { transform: translate(0, 0) scaleX(-1); }
+  25% { transform: translate(-24px, -26px) scaleX(-1); }
+  50% { transform: translate(-6px, -44px); }
+  75% { transform: translate(18px, -18px); }
+}
+@media (max-width: 1320px) {
+  .dash-side-playground { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .side-pet, .side-spark { animation: none; }
+}
+
 .photo-compare-tag {
   font-size: 9.5px;
   font-weight: 800;
@@ -2188,4 +2356,168 @@ h1, h2, h3, h4, p { margin-top: 0; }
   font-weight: 800;
   background: var(--paper);
   border: 2px solid currentColor;
+}
+
+/* Playful Pixel Pets Login Playground */
+.auth-backdrop {
+  background:
+    radial-gradient(circle at 20% 25%, rgba(255, 79, 134, 0.22), transparent 36%),
+    radial-gradient(circle at 80% 75%, rgba(255, 169, 64, 0.18), transparent 38%),
+    linear-gradient(180deg, rgba(20, 12, 28, 0.94), rgba(14, 9, 20, 0.97));
+  backdrop-filter: blur(8px);
+}
+.auth-pixel-playground {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.pixel-walker {
+  position: absolute;
+  width: 66px;
+  height: 66px;
+  filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.35));
+}
+.pixel-walker svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pixel-walker.lane-1 { top: 10%; left: -80px; animation: roamRight 17s linear infinite, waddleStep 0.55s steps(2) infinite; }
+.pixel-walker.lane-2 { top: 22%; right: -80px; animation: roamLeft 20s linear infinite, waddleStep 0.6s steps(2) infinite; animation-delay: -5s; }
+.pixel-walker.lane-3 { bottom: 16%; left: -80px; animation: roamRight 14s linear infinite, bunnyHop 0.7s steps(4) infinite; animation-delay: -2s; }
+.pixel-walker.lane-4 { bottom: 9%; right: -80px; animation: roamLeft 16s linear infinite, bunnyHop 0.65s steps(4) infinite; animation-delay: -8s; }
+.pixel-walker.lane-5 { top: 58%; left: -80px; animation: roamRight 22s linear infinite, waddleStep 0.58s steps(2) infinite; animation-delay: -11s; }
+.pixel-walker.lane-6 { top: 44%; right: -80px; animation: roamLeft 19s linear infinite, waddleStep 0.52s steps(2) infinite; animation-delay: -3s; }
+
+.pixel-float-bit {
+  position: absolute;
+  font-family: "Press Start 2P", monospace;
+  font-size: 16px;
+  color: var(--pink);
+  opacity: 0.75;
+  animation: floatBit 4.5s steps(8) infinite;
+}
+.pixel-float-bit.b1 { top: 16%; left: 12%; }
+.pixel-float-bit.b2 { top: 26%; right: 14%; color: var(--orange); animation-delay: -1.2s; }
+.pixel-float-bit.b3 { bottom: 22%; left: 16%; color: #47d996; animation-delay: -2.4s; }
+.pixel-float-bit.b4 { bottom: 18%; right: 15%; animation-delay: -0.7s; }
+.pixel-float-bit.b5 { top: 72%; left: 8%; color: var(--orange); animation-delay: -3.1s; }
+.pixel-float-bit.b6 { top: 12%; right: 28%; color: #fff; animation-delay: -1.9s; }
+
+@keyframes roamRight {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(100vw + 160px)); }
+}
+@keyframes roamLeft {
+  0% { transform: translateX(0) scaleX(-1); }
+  100% { transform: translateX(calc(-100vw - 160px)) scaleX(-1); }
+}
+@keyframes waddleStep {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: -6px; }
+}
+@keyframes bunnyHop {
+  0%, 100% { margin-top: 0; }
+  45% { margin-top: -18px; }
+}
+@keyframes floatBit {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.55; }
+  50% { transform: translateY(-14px) scale(1.15); opacity: 0.95; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pixel-walker, .pixel-float-bit { animation: none; }
+  .pixel-walker.lane-1 { left: 8%; }
+  .pixel-walker.lane-2 { right: 8%; }
+  .pixel-walker.lane-3 { left: 12%; }
+  .pixel-walker.lane-4 { right: 12%; }
+  .pixel-walker.lane-5, .pixel-walker.lane-6 { display: none; }
+}
+
+/* Dashboard Side Margins: Playful Cat & Bunny (left) + Dog & Bird (right) */
+.dashboard-section { position: relative; }
+.dashboard-window { position: relative; z-index: 2; }
+.dash-side-playground {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.dash-side-lane {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: max(84px, calc(50vw - 605px));
+}
+.dash-side-left { left: 8px; }
+.dash-side-right { right: 8px; }
+.side-pet {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(0 5px 0 rgba(0, 0, 0, 0.35));
+}
+.side-pet svg { width: 100%; height: 100%; display: block; }
+
+.side-cat {
+  top: 26%;
+  left: 18%;
+  animation: sideFloatPatrol 7s steps(12) infinite, waddleStep 0.6s steps(2) infinite;
+}
+.side-bunny {
+  top: 62%;
+  left: 22%;
+  animation: sideHopPatrol 5.5s steps(10) infinite, bunnyHop 0.7s steps(4) infinite;
+}
+.side-bird {
+  top: 22%;
+  right: 20%;
+  animation: sideBirdFly 6.5s steps(12) infinite;
+}
+.side-dog {
+  top: 60%;
+  right: 18%;
+  animation: sideFloatPatrolRev 7.5s steps(12) infinite, waddleStep 0.55s steps(2) infinite;
+}
+.side-spark {
+  position: absolute;
+  font-family: "Press Start 2P", monospace;
+  font-size: 14px;
+  color: var(--pink);
+  animation: floatBit 4s steps(8) infinite;
+}
+.side-spark.s1 { top: 44%; left: 36%; }
+.side-spark.s2 { top: 78%; left: 28%; color: var(--orange); animation-delay: -1.6s; }
+.side-spark.s3 { top: 42%; right: 34%; color: var(--orange); animation-delay: -0.9s; }
+.side-spark.s4 { top: 78%; right: 28%; color: #47d996; animation-delay: -2.2s; }
+
+@keyframes sideFloatPatrol {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(18px, -22px); }
+  50% { transform: translate(-8px, -42px) scaleX(-1); }
+  75% { transform: translate(12px, -18px) scaleX(-1); }
+}
+@keyframes sideFloatPatrolRev {
+  0%, 100% { transform: translate(0, 0) scaleX(-1); }
+  25% { transform: translate(-18px, -20px) scaleX(-1); }
+  50% { transform: translate(8px, -38px); }
+  75% { transform: translate(-14px, -14px); }
+}
+@keyframes sideHopPatrol {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(26px) scaleX(-1); }
+}
+@keyframes sideBirdFly {
+  0%, 100% { transform: translate(0, 0) scaleX(-1); }
+  25% { transform: translate(-24px, -26px) scaleX(-1); }
+  50% { transform: translate(-6px, -44px); }
+  75% { transform: translate(18px, -18px); }
+}
+@media (max-width: 1320px) {
+  .dash-side-playground { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .side-pet, .side-spark { animation: none; }
 }
